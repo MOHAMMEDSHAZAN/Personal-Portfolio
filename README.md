@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Personal Portfolio Website
 
 A modern, fully responsive personal portfolio website built with HTML5, CSS3, and JavaScript.
@@ -203,3 +204,7 @@ This portfolio template is free to use and modify for personal use.
 **Happy building! 🎉**
 
 For questions or improvements, feel free to modify the code and make it your own!
+=======
+# Personal-Portfolio
+A modern and responsive personal portfolio showcasing my skills, projects, certifications, and achievements as a developer. Built to highlight my technical expertise, academic journey, and passion for creating innovative solutions.
+>>>>>>> fd9536f85d0beea66710d9c171b671a24d453123
