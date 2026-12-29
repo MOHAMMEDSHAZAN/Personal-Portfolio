@@ -13,18 +13,18 @@ export default {
           border: 'var(--border-subtle)',
         },
         accent: {
-          blue: '#2563EB',
-          cyan: '#22D3EE',
-          indigo: '#6366F1',
+          blue: 'rgb(var(--accent-primary) / <alpha-value>)',
+          cyan: 'rgb(var(--accent-secondary) / <alpha-value>)',
+          indigo: 'rgb(var(--accent-tertiary) / <alpha-value>)',
         },
         text: {
           primary: 'var(--text-primary)',
           secondary: 'var(--text-secondary)',
         },
         status: {
-          success: '#22C55E',
-          warning: '#F59E0B',
-          error: '#EF4444',
+          success: '#22c55e',
+          warning: '#f59e0b',
+          error: '#ef4444',
         },
       },
       fontFamily: {
@@ -34,14 +34,14 @@ export default {
       },
       backgroundImage: {
         'midnight-radial':
-          'radial-gradient(ellipse 80% 50% at 50% -20%, rgba(37, 99, 235, 0.18), transparent 70%)',
+          'radial-gradient(ellipse 80% 50% at 50% -20%, rgba(158, 37, 235, 0.18), transparent 70%)',
         'cyan-glow':
-          'radial-gradient(circle at center, rgba(34, 211, 238, 0.14), transparent 70%)',
+          'radial-gradient(circle at center, rgba(133, 34, 238, 0.14), transparent 70%)',
       },
       boxShadow: {
-        glass: '0 8px 32px 0 rgba(5, 9, 20, 0.45)',
-        'glow-blue': '0 0 40px -10px rgba(37, 99, 235, 0.35)',
-        'glow-cyan': '0 0 40px -10px rgba(34, 211, 238, 0.3)',
+        glass: '0 8px 32px 0 rgba(14, 5, 20, 0.45)',
+        'glow-blue': '0 0 40px -10px rgba(158, 37, 235, 0.35)',
+        'glow-cyan': '0 0 40px -10px rgba(133, 34, 238, 0.3)',
       },
       animation: {
         'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',

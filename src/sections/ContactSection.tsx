@@ -90,7 +90,7 @@ export function ContactSection() {
                 rel="noreferrer"
                 className="glass-panel glass-panel-hover flex items-center gap-4 rounded-xl p-4"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-blue/15 text-blue-300">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-blue/15 text-violet-300">
                   <Linkedin className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
@@ -246,7 +246,7 @@ export function ContactSection() {
                     result.status === 'sent'
                       ? 'border-status-success/40 bg-status-success/10 text-emerald-200'
                       : result.status === 'fallback_mailto'
-                        ? 'border-accent-cyan/40 bg-accent-cyan/10 text-cyan-100'
+                        ? 'border-accent-cyan/40 bg-accent-cyan/10 text-violet-100'
                         : 'border-status-error/40 bg-status-error/10 text-red-200'
                   }`}
                 >
@@ -261,7 +261,7 @@ export function ContactSection() {
                   {result.mailtoUrl && (
                     <a
                       href={result.mailtoUrl}
-                      className="inline-flex w-fit items-center gap-1.5 rounded-lg bg-accent-blue px-3.5 py-2 font-semibold text-white transition hover:bg-blue-500"
+                      className="inline-flex w-fit items-center gap-1.5 rounded-lg bg-accent-blue px-3.5 py-2 font-semibold text-white transition hover:bg-violet-500"
                     >
                       Open Prepared Email
                       <ExternalLink className="h-3.5 w-3.5" />
@@ -273,7 +273,7 @@ export function ContactSection() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent-blue px-6 py-3.5 text-sm font-semibold text-white shadow-glow-blue transition hover:bg-blue-500 disabled:opacity-60 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent-blue px-6 py-3.5 text-sm font-semibold text-white shadow-glow-blue transition hover:bg-violet-500 disabled:opacity-60 sm:w-auto"
               >
                 <Send className="h-4 w-4" />
                 {isSubmitting ? 'Processing...' : endpointReady ? 'Send Message' : 'Prepare Email'}

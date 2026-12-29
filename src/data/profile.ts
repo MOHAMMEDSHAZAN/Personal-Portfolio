@@ -27,6 +27,7 @@ export const PROFILE = {
   githubUrl: 'https://github.com/MOHAMMEDSHAZAN',
   linkedinUrl: 'https://www.linkedin.com/in/mohammed-shazan-6ab031179/',
   portraitPath: '/images/shazan-portrait.jpg',
+  cutoutPath: '/images/shazan-cutout.webp',
   resumePdfPath: '/resume/Mohammed_Shazan_Resume.pdf',
   availability: 'Open to 2027 Graduate Roles & Internships',
   targetRoles: [

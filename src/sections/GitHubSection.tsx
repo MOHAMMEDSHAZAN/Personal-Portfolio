@@ -38,7 +38,7 @@ export function GitHubSection() {
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-accent-blue px-4 py-2 text-xs font-semibold text-white transition hover:bg-blue-500"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-accent-blue px-4 py-2 text-xs font-semibold text-white transition hover:bg-violet-500"
             >
               <Github className="h-3.5 w-3.5" />
               View Profile

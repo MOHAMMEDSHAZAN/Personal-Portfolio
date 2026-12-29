@@ -70,7 +70,7 @@ export function CertModal({ certificate, onClose }: CertModalProps) {
             href={certificate.verificationUrl}
             target="_blank"
             rel="noreferrer"
-            className="mt-5 inline-flex items-center gap-2 rounded-lg bg-accent-blue px-4 py-2 text-xs font-semibold text-white transition hover:bg-blue-500"
+            className="mt-5 inline-flex items-center gap-2 rounded-lg bg-accent-blue px-4 py-2 text-xs font-semibold text-white transition hover:bg-violet-500"
           >
             Verify Credential
             <ExternalLink className="h-3.5 w-3.5" />

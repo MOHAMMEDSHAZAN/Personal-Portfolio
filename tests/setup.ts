@@ -1,4 +1,9 @@
 import '@testing-library/jest-dom';
+import { vi } from 'vitest';
+
+// Browser media methods are unavailable in jsdom; mock playback for interaction tests.
+Object.defineProperty(HTMLMediaElement.prototype, 'play', { configurable: true, value: vi.fn().mockResolvedValue(undefined) });
+Object.defineProperty(HTMLMediaElement.prototype, 'pause', { configurable: true, value: vi.fn() });
 
 // Mock IntersectionObserver for jsdom
 class MockIntersectionObserver {

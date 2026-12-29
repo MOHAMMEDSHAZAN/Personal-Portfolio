@@ -6,6 +6,8 @@ import { App } from '../src/App';
 describe('Portfolio App', () => {
   beforeEach(() => {
     sessionStorage.setItem('ms_intro_seen_session', '1');
+    localStorage.removeItem('ms_portfolio_sound');
+    vi.mocked(HTMLMediaElement.prototype.play).mockClear();
     vi.stubGlobal(
       'fetch',
       vi.fn().mockResolvedValue({
@@ -39,6 +41,21 @@ describe('Portfolio App', () => {
     expect(screen.getByRole('heading', { level: 3, name: 'Java' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Next skill' }));
     expect(screen.getByRole('heading', { level: 3, name: 'Python' })).toBeInTheDocument();
+  });
+
+  it('plays a sound for navigation clicks and persists the mute preference', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('tab', { name: 'Programming Languages' }));
+    expect(HTMLMediaElement.prototype.play).toHaveBeenCalled();
+    await user.click(screen.getByRole('button', { name: 'Mute interface sounds' }));
+    expect(localStorage.getItem('ms_portfolio_sound')).toBe('off');
+    const count = vi.mocked(HTMLMediaElement.prototype.play).mock.calls.length;
+    await user.click(screen.getByRole('button', { name: 'Next skill' }));
+    expect(vi.mocked(HTMLMediaElement.prototype.play).mock.calls.length).toBe(count);
+    await user.click(screen.getByRole('button', { name: 'Enable interface sounds' }));
+    expect(localStorage.getItem('ms_portfolio_sound')).toBe('on');
+    expect(vi.mocked(HTMLMediaElement.prototype.play).mock.calls.length).toBeGreaterThan(count);
   });
 
   it('opens Ask Shazan assistant and answers verified questions', async () => {

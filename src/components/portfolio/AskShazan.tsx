@@ -121,7 +121,7 @@ export function AskShazan() {
             <button
               type="submit"
               aria-label="Send question"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-accent-blue text-white transition hover:bg-blue-500"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-accent-blue text-white transition hover:bg-violet-500"
             >
               <Send className="h-3.5 w-3.5" />
             </button>

@@ -19,7 +19,7 @@ export function BrandMonogram({ className, size = 'md' }: BrandMonogramProps) {
       className={cn(sizeClass, className)}
       aria-hidden="true"
     >
-      <rect width="64" height="64" rx="14" fill="#050914" />
+      <rect width="64" height="64" rx="14" fill="#0e0514" />
       <rect
         x="2"
         y="2"
@@ -32,22 +32,22 @@ export function BrandMonogram({ className, size = 'md' }: BrandMonogramProps) {
       />
       <path
         d="M14 44V20L24 34L34 20V44"
-        stroke="#F1F5F9"
+        stroke="#f6f1f9"
         strokeWidth="3.8"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <path
         d="M50 24C50 21.5 47.5 20 44.5 20C41.2 20 39 21.8 39 24.4C39 27.2 41.5 28.1 44.6 29C47.9 29.9 50.5 31.1 50.5 34.4C50.5 37.8 47.6 40 43.9 40C40.5 40 38.2 38.3 37.5 35.8"
-        stroke="#22D3EE"
+        stroke="#8522ee"
         strokeWidth="3.8"
         strokeLinecap="round"
       />
       <defs>
         <linearGradient id="msBrandGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#2563EB" />
-          <stop offset="0.55" stopColor="#22D3EE" />
-          <stop offset="1" stopColor="#6366F1" />
+          <stop stopColor="#9e25eb" />
+          <stop offset="0.55" stopColor="#8522ee" />
+          <stop offset="1" stopColor="#c363f1" />
         </linearGradient>
       </defs>
     </svg>

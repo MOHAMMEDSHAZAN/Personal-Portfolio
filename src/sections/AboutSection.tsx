@@ -88,7 +88,7 @@ export function AboutSection() {
             {/* Target roles card */}
             <div className="glass-panel rounded-2xl p-6">
               <div className="mb-4 flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-accent-blue/35 bg-accent-blue/15 text-blue-300">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-accent-blue/35 bg-accent-blue/15 text-violet-300">
                   <Target className="h-5 w-5" />
                 </div>
                 <div>

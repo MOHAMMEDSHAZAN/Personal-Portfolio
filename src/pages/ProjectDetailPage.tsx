@@ -39,7 +39,7 @@ export function ProjectDetailPage() {
           </p>
           <Link
             to="/"
-            className="mt-6 inline-flex items-center gap-2 rounded-lg bg-accent-blue px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-blue-500"
+            className="mt-6 inline-flex items-center gap-2 rounded-lg bg-accent-blue px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-violet-500"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Portfolio
@@ -96,7 +96,7 @@ export function ProjectDetailPage() {
                 href={project.liveDemoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-accent-blue px-5 py-2.5 text-sm font-semibold text-white shadow-glow-blue transition hover:bg-blue-500"
+                className="inline-flex items-center gap-2 rounded-xl bg-accent-blue px-5 py-2.5 text-sm font-semibold text-white shadow-glow-blue transition hover:bg-violet-500"
               >
                 <ExternalLink className="h-4 w-4" />
                 Open Live Demo

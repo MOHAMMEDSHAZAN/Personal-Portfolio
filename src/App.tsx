@@ -11,11 +11,13 @@ import { HomePage } from './pages/HomePage';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { useTheme } from './hooks/useTheme';
+import { useUiSound } from './hooks/useUiSound';
 
 const INTRO_SESSION_KEY = 'ms_intro_seen_session';
 
 export function App() {
   const { theme, toggleTheme } = useTheme();
+  const { soundEnabled, toggleSound, playSound, startSound } = useUiSound();
   const [showIntro, setShowIntro] = useState<boolean>(() => {
     try {
       return sessionStorage.getItem(INTRO_SESSION_KEY) !== '1';
@@ -33,6 +35,9 @@ export function App() {
     setShowIntro(false);
   }, []);
 
+  const handleReveal = useCallback(() => playSound('reveal'), [playSound]);
+  const handleStartSound = useCallback(() => startSound('reveal'), [startSound]);
+
   const handleReplayIntro = useCallback(() => {
     setShowIntro(true);
   }, []);
@@ -48,13 +53,15 @@ export function App() {
             Skip to main content
           </a>
 
-          {showIntro && <CinematicIntro onComplete={handleIntroComplete} />}
+          {showIntro && <CinematicIntro onComplete={handleIntroComplete} onReveal={handleReveal} onStartSound={handleStartSound} soundEnabled={soundEnabled} />}
 
           <ScrollProgress />
           <Navbar
             theme={theme}
             onToggleTheme={toggleTheme}
             onReplayIntro={handleReplayIntro}
+            soundEnabled={soundEnabled}
+            onToggleSound={toggleSound}
           />
 
           <Routes>

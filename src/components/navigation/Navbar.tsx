@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, Moon, Play, Sun, X } from 'lucide-react';
+import { Menu, Moon, Play, Sun, Volume2, VolumeX, X } from 'lucide-react';
 import { PROFILE } from '../../data/profile';
 import { BrandMonogram } from '../ui/BrandMonogram';
 import { useActiveSection } from '../../hooks/useActiveSection';
@@ -22,9 +22,11 @@ interface NavbarProps {
   theme: ThemeMode;
   onToggleTheme: () => void;
   onReplayIntro: () => void;
+  soundEnabled: boolean;
+  onToggleSound: () => void;
 }
 
-export function Navbar({ theme, onToggleTheme, onReplayIntro }: NavbarProps) {
+export function Navbar({ theme, onToggleTheme, onReplayIntro, soundEnabled, onToggleSound }: NavbarProps) {
   const location = useLocation();
   const navigate = useNavigate();
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -72,7 +74,7 @@ export function Navbar({ theme, onToggleTheme, onReplayIntro }: NavbarProps) {
             aria-label="Mohammed Shazan Home"
           >
             <BrandMonogram size="sm" />
-            <span className="signature-navbar-brand text-xl sm:text-2xl">
+            <span className="signature-navbar-brand text-base sm:text-2xl">
               {PROFILE.name}
             </span>
           </Link>
@@ -100,7 +102,7 @@ export function Navbar({ theme, onToggleTheme, onReplayIntro }: NavbarProps) {
           </nav>
 
           {/* Right actions */}
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={onReplayIntro}
@@ -110,6 +112,18 @@ export function Navbar({ theme, onToggleTheme, onReplayIntro }: NavbarProps) {
             >
               <Play className="h-3 w-3" />
               <span className="hidden 2xl:inline">Intro</span>
+            </button>
+
+            <button
+              type="button"
+              data-ui-sound="none"
+              onClick={onToggleSound}
+              title={soundEnabled ? 'Mute interface sounds' : 'Enable interface sounds'}
+              aria-label={soundEnabled ? 'Mute interface sounds' : 'Enable interface sounds'}
+              aria-pressed={soundEnabled}
+              className={cn('inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition', soundEnabled ? 'border-accent-cyan/50 bg-accent-blue/15 text-accent-cyan' : 'border-midnight-border bg-midnight-card/70 text-text-secondary')}
+            >
+              {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
             </button>
 
             <button
@@ -206,7 +220,7 @@ export function Navbar({ theme, onToggleTheme, onReplayIntro }: NavbarProps) {
               <button
                 type="button"
                 onClick={() => handleNavClick('contact')}
-                className="w-full rounded-lg bg-accent-blue px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-500"
+                className="w-full rounded-lg bg-accent-blue px-4 py-3 text-sm font-semibold text-white transition hover:bg-violet-500"
               >
                 Hire Me
               </button>

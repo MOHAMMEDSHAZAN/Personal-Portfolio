@@ -101,3 +101,6 @@ Compatible with both **Vercel** (includes `vercel.json` SPA rewrites and securit
 ## License & Integrity Note
 
 Personal portfolio content belongs to Mohammed Shazan. Conceptual architecture visuals are explicitly labeled and are never misrepresented as live screenshots. Academic healthcare prototypes (including AnesthAI SafeDose) are strictly educational and not approved medical devices.
+
+### Violet Signature edition
+The original premium violet visual system includes a background-removed portrait derived from the existing campus photo, a kinetic title and portrait entrance, locally hosted fonts, and original compact interface sound cues. The portrait is preserved as an edited WebP asset; the original photo remains available for the biography. UI sound defaults on after a visitor's first interaction, can be muted from the navigation, and never forces browser autoplay. Select **Play sound** during the intro to hear its cue. Reduced-motion preferences bypass the intro. Sound effects are original generated assets, not recordings from any reference site.
