@@ -8,9 +8,9 @@ export function SkillsSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeader
-            eyebrow="Technical Arsenal"
-            title="Interactive 3D Skills Showcase"
-            subtitle="Skills are grouped honestly by tier — Core, Project-Used, and Currently Learning — with supporting evidence and associated projects. No invented proficiency percentages."
+            eyebrow="Technology & Tools"
+            title="My Technical Skills"
+            subtitle="Explore the technologies I use and the projects where I put them to work."
           />
         </Reveal>
 

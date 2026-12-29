@@ -18,7 +18,7 @@ export function SectionHeader({
   return (
     <div
       className={cn(
-        'mb-12 max-w-3xl',
+        'signature-section-header mb-12 max-w-4xl',
         align === 'center' && 'mx-auto text-center',
         className,
       )}
@@ -32,8 +32,8 @@ export function SectionHeader({
         <span className="h-px w-8 bg-accent-cyan/70" aria-hidden="true" />
         <span>{eyebrow}</span>
       </div>
-      <h2 className="font-display text-3xl font-bold tracking-tight text-text-primary sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
-        {title}
+      <h2 className="signature-section-title">
+        {title.split(" ").length > 1 ? <> {title.split(" ").slice(0, -1).join(" ")} <span>{title.split(" ").at(-1)}</span></> : title}
       </h2>
       {subtitle && (
         <p className="mt-4 text-base leading-relaxed text-text-secondary sm:text-lg">

@@ -10,14 +10,14 @@ export function AboutSection() {
         <Reveal>
           <SectionHeader
             eyebrow="About Me"
-            title="Structured engineering meets applied intelligence."
-            subtitle="Grounded in computer science fundamentals, driven by practical problem solving across full-stack software, reliability, and healthcare AI."
+            title="About Me"
+            subtitle="Engineering reliable products with a practical, problem-first mindset."
           />
         </Reveal>
 
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           <Reveal className="lg:col-span-7">
-            <div className="glass-panel space-y-4 rounded-2xl p-6 text-sm leading-relaxed text-text-secondary sm:p-8 sm:text-base">
+            <div className="signature-bio space-y-5 text-base leading-relaxed text-text-secondary">
               {PROFILE.aboutParagraphs.map((para, i) => (
                 <p key={i} className={i === 0 ? 'text-text-primary' : undefined}>
                   {para}
@@ -45,6 +45,10 @@ export function AboutSection() {
           </Reveal>
 
           <Reveal delay={0.1} className="space-y-5 lg:col-span-5">
+            <div className="signature-about-photo">
+              <img src={PROFILE.portraitPath} alt="Mohammed Shazan, Computer Science and Engineering student" loading="lazy" />
+              <div><strong>Mohammed Shazan</strong><small>KSIT · Computer Science &amp; Engineering</small></div>
+            </div>
             {/* Academic summary card */}
             <div className="glass-panel rounded-2xl p-6">
               <div className="mb-4 flex items-center gap-3">

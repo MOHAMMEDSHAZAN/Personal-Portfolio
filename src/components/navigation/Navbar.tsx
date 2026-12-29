@@ -59,8 +59,8 @@ export function Navbar({ theme, onToggleTheme, onReplayIntro }: NavbarProps) {
         className={cn(
           'fixed left-0 right-0 top-0 z-50 transition-all duration-300',
           scrolled
-            ? 'border-b border-midnight-border bg-midnight-bg/85 backdrop-blur-xl'
-            : 'bg-transparent',
+            ? 'border-b border-midnight-border bg-midnight-bg/90 backdrop-blur-xl'
+            : 'border-b border-midnight-border bg-midnight-bg/75 backdrop-blur-md',
         )}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-[72px] sm:px-6 lg:px-8">
@@ -72,7 +72,7 @@ export function Navbar({ theme, onToggleTheme, onReplayIntro }: NavbarProps) {
             aria-label="Mohammed Shazan Home"
           >
             <BrandMonogram size="sm" />
-            <span className="font-display text-base font-bold tracking-tight sm:text-lg">
+            <span className="signature-navbar-brand text-xl sm:text-2xl">
               {PROFILE.name}
             </span>
           </Link>
@@ -124,7 +124,7 @@ export function Navbar({ theme, onToggleTheme, onReplayIntro }: NavbarProps) {
             <button
               type="button"
               onClick={() => handleNavClick('contact')}
-              className="hidden rounded-lg bg-accent-blue px-4 py-2 text-sm font-semibold text-white shadow-glow-blue transition hover:bg-blue-500 sm:inline-flex"
+              className="hidden items-center rounded-full border border-accent-cyan/60 bg-accent-blue/10 px-4 py-2 text-sm font-semibold text-accent-cyan transition hover:bg-accent-blue/30 sm:inline-flex"
             >
               Hire Me
             </button>

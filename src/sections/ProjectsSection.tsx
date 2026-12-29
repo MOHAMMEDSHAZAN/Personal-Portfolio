@@ -53,8 +53,8 @@ export function ProjectsSection() {
         <Reveal>
           <SectionHeader
             eyebrow="Selected Work"
-            title="Featured Engineering Projects & Case Studies"
-            subtitle="Public repositories include direct GitHub links. Private repositories are presented as sanitized architectural case studies without exposing private source code."
+            title="My Engineering Projects"
+            subtitle="Selected work across healthcare AI, software reliability, developer tools and full-stack engineering."
           />
         </Reveal>
 
@@ -93,10 +93,10 @@ export function ProjectsSection() {
 
         {/* Featured grid */}
         {featuredFiltered.length > 0 && (
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {featuredFiltered.map((project, idx) => (
-              <Reveal key={project.slug} delay={Math.min(idx * 0.05, 0.2)}>
-                <ProjectCard project={project} />
+              <Reveal key={project.slug} delay={Math.min(idx * 0.05, 0.2)} className={project.slug === "anesthai-safedose" ? "min-w-0 md:col-span-2" : "min-w-0"}>
+                <ProjectCard project={project} spotlight={project.slug === "anesthai-safedose"} />
               </Reveal>
             ))}
           </div>
@@ -113,7 +113,7 @@ export function ProjectsSection() {
                 {additionalFiltered.length} items
               </span>
             </div>
-            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
               {additionalFiltered.map((project) => (
                 <ProjectCard key={project.slug} project={project} compact />
               ))}

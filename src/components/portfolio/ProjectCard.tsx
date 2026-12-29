@@ -7,12 +7,13 @@ import { ProjectVisual } from './ProjectVisual';
 interface ProjectCardProps {
   project: ProjectItem;
   compact?: boolean;
+  spotlight?: boolean;
 }
 
-export function ProjectCard({ project, compact = false }: ProjectCardProps) {
+export function ProjectCard({ project, compact = false, spotlight = false }: ProjectCardProps) {
   return (
-    <article className="glass-panel glass-panel-hover group flex h-full flex-col overflow-hidden rounded-2xl p-5 sm:p-6">
-      {!compact && <ProjectVisual project={project} className="mb-5" />}
+    <article className={`glass-panel glass-panel-hover group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl p-5 sm:p-6 ${spotlight ? "signature-project-spotlight" : ""}` }>
+      {!compact && <ProjectVisual project={project} className="mb-5 signature-project-visual" />}
 
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <Badge variant="cyan">{project.categoryLabel}</Badge>

@@ -1,8 +1,17 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
-import { SKILL_CATEGORIES, SKILLS, type SkillCategory } from '../../data/skills';
+import { SKILL_CATEGORIES, SKILLS, type SkillCategory, type SkillItem } from '../../data/skills';
 import { Badge } from '../ui/Badge';
 import { cn } from '../../utils/cn';
+
+const LOGO_IDS = new Set(['java', 'python', 'typescript', 'react', 'html5', 'css3', 'tailwind', 'vite', 'fastapi', 'springboot', 'mysql', 'postgresql', 'docker', 'git-github', 'sqlite', 'pytorch-dl']);
+
+function SkillMark({ skill }: { skill: SkillItem }) {
+  const [failed, setFailed] = useState(false);
+  return LOGO_IDS.has(skill.id) && !failed
+    ? <img src={`/technology/${skill.id}.svg`} alt="" loading="lazy" onError={() => setFailed(true)} />
+    : <span style={{ color: skill.accent }}>{skill.symbol}</span>;
+}
 
 export function SkillCarousel() {
   const [category, setCategory] = useState<SkillCategory>('All');
@@ -62,40 +71,36 @@ export function SkillCarousel() {
 
       {/* Interactive 3D spotlight stage */}
       {activeSkill && (
-        <div className="glass-panel relative overflow-hidden rounded-2xl p-6 sm:p-8 lg:p-10">
+        <div className="signature-skill-panel relative overflow-hidden rounded-2xl p-4 sm:p-8 lg:p-10">
           <div
             className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full blur-[110px]"
             style={{ backgroundColor: `${activeSkill.accent}28` }}
           />
 
-          <div className="grid items-center gap-8 lg:grid-cols-12">
-            {/* Perspective 3D Card */}
-            <div className="perspective-1200 flex justify-center lg:col-span-5">
-              <div
-                className="preserve-3d relative flex h-56 w-56 flex-col items-center justify-center rounded-2xl border bg-midnight-secondary/95 p-6 shadow-2xl transition-transform duration-500 hover:rotate-y-0 sm:h-64 sm:w-64"
-                style={{
-                  borderColor: `${activeSkill.accent}66`,
-                  transform: 'rotateY(-10deg) rotateX(6deg)',
-                  boxShadow: `0 20px 60px -15px ${activeSkill.accent}44`,
-                }}
-              >
-                <span
-                  className="font-display text-5xl font-bold tracking-tight sm:text-6xl"
-                  style={{ color: activeSkill.accent }}
+          <div className="signature-skill-stage" aria-label="Technology carousel">
+            {[-2, -1, 0, 1, 2].filter(offset => filtered.length > 4 || (offset >= 0 && offset < filtered.length)).map(offset => {
+              const index = (safeIndex + offset + filtered.length) % filtered.length;
+              const skill = filtered[index];
+              return (
+                <button
+                  key={skill.id}
+                  type="button"
+                  className={`signature-skill-orbit-card ${offset === 0 ? 'is-current' : ''} offset-${offset + 2}`}
+                  style={{ '--skill-accent': skill.accent } as React.CSSProperties}
+                  onClick={() => setActiveIndex(index)}
+                  aria-label={`Show ${skill.name}`}
+                  aria-pressed={offset === 0}
                 >
-                  {activeSkill.symbol}
-                </span>
-                <p className="mt-4 font-display text-lg font-semibold text-text-primary text-center">
-                  {activeSkill.name}
-                </p>
-                <span className="mt-2 font-mono text-[10px] uppercase tracking-widest text-text-secondary">
-                  {safeIndex + 1} / {filtered.length}
-                </span>
-              </div>
-            </div>
-
+                  <SkillMark key={skill.id} skill={skill} />
+                  <strong>{skill.name}</strong>
+                  <small>{skill.tier}</small>
+                </button>
+              );
+            })}
+          </div>
+          <div className="signature-skill-details">
             {/* Active Spotlight Details */}
-            <div className="relative z-10 lg:col-span-7">
+            <div className="relative z-10">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant="cyan">{activeSkill.category}</Badge>
                 <Badge

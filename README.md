@@ -4,6 +4,10 @@ A redesigned, original personal software engineering and AI/ML portfolio for **M
 
 Built to replace the previous static Bootstrap template and resolve all legacy README merge conflicts while preserving existing Git history.
 
+## Signature Edition Visual Refresh
+
+A cinematic editorial redesign with the original portrait, an independently composed cobalt/navy hero, a handwritten Caveat greeting, Barlow Condensed display type, layered portrait introduction, 3D multi-card skill carousel, and a wide flagship case study. Technology icons are from Devicon (MIT; see `public/technology/LICENSE.txt`); typefaces are distributed under SIL OFL. The production build creates static case-study entry pages for supported static hosts. Existing verified data, routing, privacy labels, contact handling, and tests are preserved.
+
 ## Highlights
 
 - **Midnight Intelligence Design System**: Dark navy & cobalt foundation (`#050914`, `#0B1426`, `#101C30`, `#142238`) with restrained cyan (`#22D3EE`) and indigo (`#6366F1`) highlights, glassmorphism, and light/dark theme toggle.

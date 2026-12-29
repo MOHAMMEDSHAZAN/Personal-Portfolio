@@ -56,14 +56,14 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative border-t border-midnight-border bg-midnight-bg py-20 sm:py-28"
+      className="signature-contact relative border-t border-midnight-border bg-midnight-bg py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
             <SectionHeader
               eyebrow="Contact"
-              title="Let's build what matters."
+              title="Let's build something meaningful."
               subtitle="I am interested in software engineering, full-stack development, and AI/ML opportunities. I welcome conversations about internships, entry-level engineering roles, collaborations, and meaningful technology projects."
               className="mb-8"
             />
