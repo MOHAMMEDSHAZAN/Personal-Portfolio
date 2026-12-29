@@ -10,8 +10,8 @@ interface BadgeProps {
 const variantClasses: Record<NonNullable<BadgeProps['variant']>, string> = {
   default: 'border-midnight-border bg-midnight-elevated/80 text-text-secondary',
   cyan: 'border-accent-cyan/30 bg-accent-cyan/10 text-accent-cyan',
-  blue: 'border-accent-blue/35 bg-accent-blue/15 text-violet-300',
-  indigo: 'border-accent-indigo/35 bg-accent-indigo/15 text-indigo-300',
+  blue: 'border-accent-blue/35 bg-accent-blue/15 text-accent-cyan',
+  indigo: 'border-accent-indigo/35 bg-accent-indigo/15 text-accent-cyan',
   success: 'border-status-success/35 bg-status-success/10 text-status-success',
   warning: 'border-status-warning/35 bg-status-warning/10 text-status-warning',
   error: 'border-status-error/35 bg-status-error/10 text-status-error',

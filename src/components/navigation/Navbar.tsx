@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, Moon, Play, Sun, Volume2, VolumeX, X } from 'lucide-react';
+import { Menu, Play, Volume2, VolumeX, X } from 'lucide-react';
 import { PROFILE } from '../../data/profile';
 import { BrandMonogram } from '../ui/BrandMonogram';
 import { useActiveSection } from '../../hooks/useActiveSection';
 import { cn } from '../../utils/cn';
 import type { ThemeMode } from '../../hooks/useTheme';
+import type { PaletteId } from '../../data/palettes';
+import { ThemeSelector } from './ThemeSelector';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
@@ -20,13 +22,17 @@ const NAV_ITEMS = [
 
 interface NavbarProps {
   theme: ThemeMode;
+  palette: PaletteId;
+  customColor: string;
+  onPaletteChange: (palette: PaletteId) => void;
+  onCustomColor: (color: string) => void;
   onToggleTheme: () => void;
   onReplayIntro: () => void;
   soundEnabled: boolean;
   onToggleSound: () => void;
 }
 
-export function Navbar({ theme, onToggleTheme, onReplayIntro, soundEnabled, onToggleSound }: NavbarProps) {
+export function Navbar({ theme, onToggleTheme, palette, customColor, onPaletteChange, onCustomColor, onReplayIntro, soundEnabled, onToggleSound }: NavbarProps) {
   const location = useLocation();
   const navigate = useNavigate();
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -89,7 +95,7 @@ export function Navbar({ theme, onToggleTheme, onReplayIntro, soundEnabled, onTo
                   type="button"
                   onClick={() => handleNavClick(item.id)}
                   className={cn(
-                    'rounded-lg px-3 py-2 text-sm font-medium transition',
+                    'rounded-lg px-2.5 py-2 text-sm font-medium transition',
                     isActive
                       ? 'bg-accent-cyan/10 text-accent-cyan'
                       : 'text-text-secondary hover:bg-midnight-elevated/70 hover:text-text-primary',
@@ -126,14 +132,7 @@ export function Navbar({ theme, onToggleTheme, onReplayIntro, soundEnabled, onTo
               {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
             </button>
 
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-midnight-border bg-midnight-card/70 text-text-secondary transition hover:border-accent-cyan/50 hover:text-accent-cyan"
-            >
-              {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </button>
+            <ThemeSelector theme={theme} palette={palette} customColor={customColor} onPaletteChange={onPaletteChange} onCustomColor={onCustomColor} onToggleTheme={onToggleTheme} />
 
             <button
               type="button"
@@ -220,7 +219,7 @@ export function Navbar({ theme, onToggleTheme, onReplayIntro, soundEnabled, onTo
               <button
                 type="button"
                 onClick={() => handleNavClick('contact')}
-                className="w-full rounded-lg bg-accent-blue px-4 py-3 text-sm font-semibold text-white transition hover:bg-violet-500"
+                className="w-full rounded-lg bg-accent-blue px-4 py-3 text-sm font-semibold text-white transition hover:bg-accent-blue/80"
               >
                 Hire Me
               </button>

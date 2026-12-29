@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { App } from '../src/App';
@@ -7,6 +7,9 @@ describe('Portfolio App', () => {
   beforeEach(() => {
     sessionStorage.setItem('ms_intro_seen_session', '1');
     localStorage.removeItem('ms_portfolio_sound');
+    localStorage.removeItem('ms_portfolio_palette');
+    localStorage.removeItem('ms_portfolio_custom_color');
+    localStorage.removeItem('ms_portfolio_theme');
     vi.mocked(HTMLMediaElement.prototype.play).mockClear();
     vi.stubGlobal(
       'fetch',
@@ -41,6 +44,35 @@ describe('Portfolio App', () => {
     expect(screen.getByRole('heading', { level: 3, name: 'Java' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Next skill' }));
     expect(screen.getByRole('heading', { level: 3, name: 'Python' })).toBeInTheDocument();
+  });
+
+  it('changes every palette from the theme selector and remembers the selected palette', async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Choose portfolio theme' }));
+    const paletteGroup = screen.getByRole('group', { name: 'Color themes' });
+    expect(within(paletteGroup).getAllByRole('button')).toHaveLength(14);
+    await user.click(within(paletteGroup).getByRole('button', { name: 'Emerald' }));
+    expect(document.documentElement.dataset.palette).toBe('emerald');
+    expect(localStorage.getItem('ms_portfolio_palette')).toBe('emerald');
+    expect(within(paletteGroup).getByRole('button', { name: 'Emerald' })).toHaveAttribute('aria-pressed', 'true');
+    unmount();
+    render(<App />);
+    expect(document.documentElement.dataset.palette).toBe('emerald');
+  });
+
+  it('supports a custom color and independent light or dark appearance', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Choose portfolio theme' }));
+    fireEvent.change(screen.getByLabelText('Custom theme color'), { target: { value: '#f97316' } });
+    expect(document.documentElement.dataset.palette).toBe('custom');
+    expect(localStorage.getItem('ms_portfolio_custom_color')).toBe('#f97316');
+    await user.click(screen.getByRole('button', { name: 'Switch to light theme' }));
+    expect(document.documentElement).toHaveClass('light');
+    expect(document.documentElement.dataset.palette).toBe('custom');
+    await user.click(screen.getByRole('button', { name: 'Switch to dark theme' }));
+    expect(document.documentElement).toHaveClass('dark');
   });
 
   it('plays a sound for navigation clicks and persists the mute preference', async () => {

@@ -43,7 +43,7 @@ export function ResumeSection() {
                 </button>
                 <a
                   href={`mailto:${PROFILE.email}?subject=${encodeURIComponent('Request for Latest Resume — Mohammed Shazan')}`}
-                  className="inline-flex items-center gap-2 rounded-lg bg-accent-blue px-4 py-2 text-xs font-semibold text-white transition hover:bg-violet-500"
+                  className="inline-flex items-center gap-2 rounded-lg bg-accent-blue px-4 py-2 text-xs font-semibold text-white transition hover:bg-accent-blue/80"
                 >
                   <FileText className="h-3.5 w-3.5" />
                   Request PDF Copy

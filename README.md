@@ -104,3 +104,6 @@ Personal portfolio content belongs to Mohammed Shazan. Conceptual architecture v
 
 ### Violet Signature edition
 The original premium violet visual system includes a background-removed portrait derived from the existing campus photo, a kinetic title and portrait entrance, locally hosted fonts, and original compact interface sound cues. The portrait is preserved as an edited WebP asset; the original photo remains available for the biography. UI sound defaults on after a visitor's first interaction, can be muted from the navigation, and never forces browser autoplay. Select **Play sound** during the intro to hear its cue. Reduced-motion preferences bypass the intro. Sound effects are original generated assets, not recordings from any reference site.
+
+### Signature color studio
+Choose **Themes** in the navigation to select fourteen curated palettes or any custom accent from the native color picker. Appearance mode and the selected palette persist locally. Surfaces, navigation, portrait lighting, typography, skills, project controls, buttons and intro share the palette; technology logos and semantic success/warning/error colors retain their identity. The intro opens with animated PORTFOLIO lettering, then brings the cutout portrait up in the center against the SOFTWARE ENGINEER title. Use Replay Intro to see the selected color immediately.

@@ -53,7 +53,7 @@ export function ProjectCard({ project, compact = false, spotlight = false }: Pro
       <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-midnight-border pt-4">
         <Link
           to={`/projects/${project.slug}`}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-accent-blue px-4 py-2 text-xs font-semibold text-white transition hover:bg-violet-500"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-accent-blue px-4 py-2 text-xs font-semibold text-white transition hover:bg-accent-blue/80"
         >
           View Case Study
           <ArrowUpRight className="h-3.5 w-3.5" />

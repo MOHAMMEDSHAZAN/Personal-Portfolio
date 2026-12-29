@@ -34,14 +34,14 @@ export default {
       },
       backgroundImage: {
         'midnight-radial':
-          'radial-gradient(ellipse 80% 50% at 50% -20%, rgba(158, 37, 235, 0.18), transparent 70%)',
+          'radial-gradient(ellipse 80% 50% at 50% -20%, hsl(calc(var(--theme-hue) + 0.4deg) calc(83.2% * var(--theme-chroma)) 53.3% / 0.18), transparent 70%)',
         'cyan-glow':
-          'radial-gradient(circle at center, rgba(133, 34, 238, 0.14), transparent 70%)',
+          'radial-gradient(circle at center, hsl(calc(var(--theme-hue) - 1.3deg) calc(85.7% * var(--theme-chroma)) 53.3% / 0.14), transparent 70%)',
       },
       boxShadow: {
-        glass: '0 8px 32px 0 rgba(14, 5, 20, 0.45)',
-        'glow-blue': '0 0 40px -10px rgba(158, 37, 235, 0.35)',
-        'glow-cyan': '0 0 40px -10px rgba(133, 34, 238, 0.3)',
+        glass: '0 8px 32px 0 hsl(calc(var(--theme-hue) + 0.2deg) calc(60.0% * var(--theme-chroma)) 4.9% / 0.45)',
+        'glow-blue': '0 0 40px -10px hsl(calc(var(--theme-hue) + 0.4deg) calc(83.2% * var(--theme-chroma)) 53.3% / 0.35)',
+        'glow-cyan': '0 0 40px -10px hsl(calc(var(--theme-hue) - 1.3deg) calc(85.7% * var(--theme-chroma)) 53.3% / 0.3)',
       },
       animation: {
         'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',

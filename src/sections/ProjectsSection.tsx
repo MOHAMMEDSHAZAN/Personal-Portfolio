@@ -135,7 +135,7 @@ export function ProjectsSection() {
                 setFilter('All Projects');
                 setSearchQuery('');
               }}
-              className="mt-5 rounded-lg bg-accent-blue px-4 py-2 text-xs font-semibold text-white transition hover:bg-violet-500"
+              className="mt-5 rounded-lg bg-accent-blue px-4 py-2 text-xs font-semibold text-white transition hover:bg-accent-blue/80"
             >
               Reset Filters
             </button>

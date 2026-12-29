@@ -16,7 +16,7 @@ import { useUiSound } from './hooks/useUiSound';
 const INTRO_SESSION_KEY = 'ms_intro_seen_session';
 
 export function App() {
-  const { theme, toggleTheme } = useTheme();
+  const { theme, toggleTheme, palette, setPalette, customColor, chooseCustomColor } = useTheme();
   const { soundEnabled, toggleSound, playSound, startSound } = useUiSound();
   const [showIntro, setShowIntro] = useState<boolean>(() => {
     try {
@@ -59,6 +59,10 @@ export function App() {
           <Navbar
             theme={theme}
             onToggleTheme={toggleTheme}
+            palette={palette}
+            customColor={customColor}
+            onPaletteChange={setPalette}
+            onCustomColor={chooseCustomColor}
             onReplayIntro={handleReplayIntro}
             soundEnabled={soundEnabled}
             onToggleSound={toggleSound}

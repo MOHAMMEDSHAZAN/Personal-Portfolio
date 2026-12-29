@@ -20,9 +20,9 @@ export function CinematicIntro({ onComplete, onReveal, onStartSound, soundEnable
       const t = window.setTimeout(onComplete, 100);
       return () => window.clearTimeout(t);
     }
-    const t1 = window.setTimeout(() => { setStage('portrait'); onReveal(); }, 1050);
-    const t2 = window.setTimeout(() => setStage('exit'), 4750);
-    const t3 = window.setTimeout(onComplete, 5200);
+    const t1 = window.setTimeout(() => { setStage('portrait'); onReveal(); }, 1450);
+    const t2 = window.setTimeout(() => setStage('exit'), 5400);
+    const t3 = window.setTimeout(onComplete, 5850);
     return () => { window.clearTimeout(t1); window.clearTimeout(t2); window.clearTimeout(t3); };
   }, [onComplete, onReveal, prefersReduced]);
 
@@ -43,30 +43,29 @@ export function CinematicIntro({ onComplete, onReveal, onStartSound, soundEnable
           </div>
           <AnimatePresence mode="wait">
             {stage === 'title' ? (
-              <motion.div key="opening" initial={{ opacity: 0, scale: .9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, y: -36 }} className="violet-opening">
+              <motion.div key="opening" initial={{ opacity: 0, scale: .94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.08, y: -65 }} transition={{ duration: .35 }} className="violet-opening">
                 <BrandMonogram size="lg" />
-                <div className="violet-opening-title" aria-label="Engineering portfolio">
-                  {'ENGINEER'.split('').map((letter, i) => <motion.span key={i} initial={{ opacity: 0, y: 44, filter: 'blur(8px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ delay: .09 + i * .045, duration: .34 }}>{letter}</motion.span>)}
+                <div className="violet-opening-title" aria-label="Portfolio">
+                  {'PORTFOLIO'.split('').map((letter, i) => <motion.span key={i} initial={{ opacity: 0, y: 52, filter: 'blur(8px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ delay: .10 + i * .06, duration: .42 }}>{letter}</motion.span>)}
                 </div>
-                <span className="violet-opening-subtitle">DESIGN · BUILD · INTELLIGENCE</span>
+                <span className="violet-opening-subtitle">SOFTWARE ENGINEERING · AI / ML</span>
               </motion.div>
             ) : (
-              <motion.div key="identity" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .30 }} className="signature-intro-content violet-intro-layout">
+              <motion.div key="identity" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: .3 }} className="cinematic-portrait-scene">
+                <motion.div className="cinematic-scene-title" aria-hidden="true" initial={{ opacity: 0, scale: .95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .7 }}>SOFTWARE ENGINEER</motion.div>
                 <div className="violet-intro-portrait">
                   <div className="violet-intro-aura" aria-hidden="true" />
-                  <span className="violet-intro-initials" aria-hidden="true">MS</span>
-                  <motion.img src={PROFILE.cutoutPath} alt={PROFILE.name} initial={{ opacity: 0, y: 130, scale: .82 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: 'spring', stiffness: 112, damping: 15 }} />
+                  <motion.img src={PROFILE.cutoutPath} alt={PROFILE.name} initial={{ opacity: 0, y: 180, scale: .78 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: 'spring', stiffness: 105, damping: 15 }} />
                 </div>
-                <motion.div className="signature-intro-copy" initial={{ opacity: 0, x: 28 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .28, duration: .55 }}>
+                <motion.div className="cinematic-nameplate" initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .38, duration: .55 }}>
                   <p className="signature-handwriting">Hello, I'm</p>
-                  <h1>MOHAMMED<br /><span>SHAZAN</span></h1>
-                  <p className="signature-intro-role">Software Engineering · Full-Stack · AI/ML</p>
-                  <div className="signature-intro-tech">{['Java','Python','React','FastAPI'].map(tech => <span key={tech}>{tech}</span>)}</div>
+                  <h1>MOHAMMED <span>SHAZAN.</span></h1>
+                  <p>Software Engineer · Full-Stack Developer · AI/ML</p>
                 </motion.div>
               </motion.div>
             )}
           </AnimatePresence>
-          <div className="signature-intro-progress"><motion.div initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 5.1, ease: 'linear' }} /></div>
+          <div className="signature-intro-progress"><motion.div initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 5.7, ease: 'linear' }} /></div>
         </motion.div>
       )}
     </AnimatePresence>

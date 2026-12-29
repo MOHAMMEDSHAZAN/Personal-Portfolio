@@ -84,11 +84,11 @@ export function CertificationsSection() {
         <Reveal delay={0.1} className="mt-14">
           <div className="glass-panel rounded-2xl border-accent-indigo/35 p-6 sm:p-8">
             <div className="flex flex-wrap items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-indigo/15 text-indigo-300">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-indigo/15 text-accent-cyan">
                 <FileText className="h-5 w-5" />
               </div>
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-indigo-300">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-accent-cyan">
                   Research &amp; Publications
                 </p>
                 <h3 className="font-display text-xl font-bold text-text-primary">
