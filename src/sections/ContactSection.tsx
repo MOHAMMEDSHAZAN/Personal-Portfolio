@@ -59,8 +59,8 @@ export function ContactSection() {
       className="signature-contact relative border-t border-midnight-border bg-midnight-bg py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <Reveal className="lg:col-span-5">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <Reveal className="min-w-0 lg:col-span-5">
             <SectionHeader
               eyebrow="Contact"
               title="Let's build something meaningful."
@@ -73,14 +73,14 @@ export function ContactSection() {
                 href={`mailto:${PROFILE.email}`}
                 className="glass-panel glass-panel-hover flex items-center gap-4 rounded-xl p-4"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent-cyan/15 text-accent-cyan">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-cyan/15 text-accent-cyan">
                   <Mail className="h-5 w-5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="font-mono text-[10px] uppercase tracking-wider text-text-secondary">
                     Professional Email
                   </p>
-                  <p className="text-sm font-medium text-text-primary">{PROFILE.email}</p>
+                  <p className="break-all text-sm font-medium text-text-primary">{PROFILE.email}</p>
                 </div>
               </a>
 
@@ -90,14 +90,14 @@ export function ContactSection() {
                 rel="noreferrer"
                 className="glass-panel glass-panel-hover flex items-center gap-4 rounded-xl p-4"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent-blue/15 text-blue-300">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-blue/15 text-blue-300">
                   <Linkedin className="h-5 w-5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="font-mono text-[10px] uppercase tracking-wider text-text-secondary">
                     LinkedIn
                   </p>
-                  <p className="text-sm font-medium text-text-primary">
+                  <p className="break-all text-sm font-medium text-text-primary">
                     Connect with Mohammed Shazan
                   </p>
                 </div>
@@ -109,34 +109,34 @@ export function ContactSection() {
                 rel="noreferrer"
                 className="glass-panel glass-panel-hover flex items-center gap-4 rounded-xl p-4"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-midnight-elevated text-text-primary">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-midnight-elevated text-text-primary">
                   <Github className="h-5 w-5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="font-mono text-[10px] uppercase tracking-wider text-text-secondary">
                     GitHub
                   </p>
-                  <p className="text-sm font-medium text-text-primary">
+                  <p className="break-all text-sm font-medium text-text-primary">
                     github.com/{PROFILE.githubUsername}
                   </p>
                 </div>
               </a>
 
               <div className="glass-panel flex items-center gap-4 rounded-xl p-4">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent-indigo/15 text-indigo-300">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-indigo/15 text-indigo-300">
                   <MapPin className="h-5 w-5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="font-mono text-[10px] uppercase tracking-wider text-text-secondary">
                     Location
                   </p>
-                  <p className="text-sm font-medium text-text-primary">{PROFILE.location}</p>
+                  <p className="break-all text-sm font-medium text-text-primary">{PROFILE.location}</p>
                 </div>
               </div>
             </div>
           </Reveal>
 
-          <Reveal delay={0.1} className="lg:col-span-7">
+          <Reveal delay={0.1} className="min-w-0 lg:col-span-7">
             <form
               onSubmit={handleSubmit(onSubmit)}
               noValidate
@@ -144,8 +144,7 @@ export function ContactSection() {
             >
               {!endpointReady && (
                 <div className="rounded-xl border border-accent-cyan/30 bg-accent-cyan/10 p-3 text-xs text-accent-cyan">
-                  Static build mode: submitting this form validates your message and prepares a
-                  direct email link unless <code>VITE_CONTACT_ENDPOINT</code> is configured.
+                  This form prepares a message in your email app so you can review and send it directly.
                 </div>
               )}
 
@@ -159,7 +158,7 @@ export function ContactSection() {
                 {...register('honeypot')}
               />
 
-              <div className="grid gap-5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="contact-name" className="mb-1.5 block text-xs font-medium text-text-primary">
                     Name *
@@ -193,7 +192,7 @@ export function ContactSection() {
                 </div>
               </div>
 
-              <div className="grid gap-5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="contact-org" className="mb-1.5 block text-xs font-medium text-text-primary">
                     Organization

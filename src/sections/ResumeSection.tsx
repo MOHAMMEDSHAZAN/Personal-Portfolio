@@ -14,7 +14,7 @@ export function ResumeSection() {
           <SectionHeader
             eyebrow="Recruiter Summary"
             title="Resume & Quick Overview"
-            subtitle="Structured ATS-friendly snapshot of Mohammed Shazan's verified background. Place your latest approved PDF at public/resume/Mohammed_Shazan_Resume.pdf to enable direct PDF preview and download."
+            subtitle="A concise overview of my education, technical experience and selected engineering projects."
           />
         </Reveal>
 
@@ -52,8 +52,8 @@ export function ResumeSection() {
             </div>
 
             {/* Structured resume columns */}
-            <div className="mt-8 grid gap-8 md:grid-cols-2">
-              <div className="space-y-6">
+            <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
+              <div className="min-w-0 space-y-6 break-words">
                 <div>
                   <h4 className="font-mono text-xs uppercase tracking-wider text-accent-cyan">
                     Core Technical Skills
@@ -105,7 +105,7 @@ export function ResumeSection() {
                 </div>
               </div>
 
-              <div className="space-y-6">
+              <div className="min-w-0 space-y-6 break-words">
                 <div>
                   <h4 className="font-mono text-xs uppercase tracking-wider text-accent-cyan">
                     Selected Projects
@@ -132,10 +132,7 @@ export function ResumeSection() {
 
                 <div className="rounded-xl border border-midnight-border bg-midnight-secondary/70 p-4">
                   <p className="font-mono text-[11px] text-text-secondary">
-                    Note: Outdated or unverified resume PDFs were intentionally excluded. Drop your
-                    approved ATS PDF at{' '}
-                    <code className="text-accent-cyan">public/resume/Mohammed_Shazan_Resume.pdf</code>{' '}
-                    to enable embedded preview and one-click download.
+                    My latest resume is available on request. Use the button above to request a PDF copy.
                   </p>
                 </div>
 

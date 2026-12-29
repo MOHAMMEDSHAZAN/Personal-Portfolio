@@ -100,7 +100,7 @@ export function ProjectVisual({ project, className = '' }: ProjectVisualProps) {
           )}
 
           {project.visualType === 'testpilot' && (
-            <div className="flex w-full items-center justify-between gap-2 font-mono text-[11px]">
+            <div className="flex w-full flex-col items-stretch justify-between gap-2 font-mono text-[11px] sm:flex-row sm:items-center">
               <div className="flex-1 rounded-lg border border-purple-500/35 bg-purple-950/30 p-3 text-center">
                 <div className="text-purple-300">PR TRIGGER</div>
                 <div className="mt-1 text-[10px] text-slate-400">Orchestrator</div>
