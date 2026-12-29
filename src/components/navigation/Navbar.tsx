@@ -19,6 +19,7 @@ const NAV_ITEMS = [
   { id: 'resume', label: 'Resume' },
   { id: 'contact', label: 'Contact' },
 ];
+const NAV_IDS = NAV_ITEMS.map(item => item.id);
 
 interface NavbarProps {
   theme: ThemeMode;
@@ -37,7 +38,7 @@ export function Navbar({ theme, onToggleTheme, palette, customColor, onPaletteCh
   const navigate = useNavigate();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const activeSection = useActiveSection(NAV_ITEMS.map((item) => item.id));
+  const activeSection = useActiveSection(NAV_IDS);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -51,14 +52,12 @@ export function Navbar({ theme, onToggleTheme, palette, customColor, onPaletteCh
 
   const handleNavClick = (sectionId: string) => {
     setDrawerOpen(false);
-    if (location.pathname !== '/') {
-      navigate('/');
-      window.setTimeout(() => {
-        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
-      }, 120);
-      return;
+    const hash = '#' + sectionId;
+    if (location.pathname === '/' && location.hash === hash) {
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    } else {
+      navigate('/' + hash);
     }
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
@@ -74,8 +73,8 @@ export function Navbar({ theme, onToggleTheme, palette, customColor, onPaletteCh
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-[72px] sm:px-6 lg:px-8">
           {/* Brand */}
           <Link
-            to="/"
-            onClick={() => handleNavClick('home')}
+            to="/#home"
+            onClick={() => setDrawerOpen(false)}
             className="flex items-center gap-2.5 text-text-primary transition hover:opacity-90"
             aria-label="Mohammed Shazan Home"
           >
@@ -94,6 +93,7 @@ export function Navbar({ theme, onToggleTheme, palette, customColor, onPaletteCh
                   key={item.id}
                   type="button"
                   onClick={() => handleNavClick(item.id)}
+                  aria-current={isActive ? 'location' : undefined}
                   className={cn(
                     'rounded-lg px-2.5 py-2 text-sm font-medium transition',
                     isActive
@@ -191,6 +191,7 @@ export function Navbar({ theme, onToggleTheme, palette, customColor, onPaletteCh
                     key={item.id}
                     type="button"
                     onClick={() => handleNavClick(item.id)}
+                    aria-current={isActive ? 'location' : undefined}
                     className={cn(
                       'w-full rounded-lg px-4 py-3 text-left text-sm font-medium transition',
                       isActive

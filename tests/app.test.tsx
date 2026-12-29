@@ -37,6 +37,24 @@ describe('Portfolio App', () => {
     expect(within(projectsSection).queryByRole('heading', { name: 'CrisisVerse AI' })).not.toBeInTheDocument();
   });
 
+  it('shows a real academic project screenshot and supports gallery/list browsing and search', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const projects = within(document.getElementById('projects')!);
+    expect(projects.getByRole('img', { name: /Actual AnesthAI SafeDose/i })).toHaveAttribute('src', '/projects/anesthai-dashboard.webp');
+    expect(projects.getByRole('status')).toHaveTextContent('19 of 19 projects');
+    await user.click(projects.getByRole('button', { name: 'List' }));
+    expect(projects.getByRole('button', { name: 'List' })).toHaveAttribute('aria-pressed', 'true');
+    await user.type(projects.getByRole('searchbox', { name: 'Search projects' }), 'PhotoWise AI');
+    expect(projects.getByRole('status')).toHaveTextContent('1 of 19 projects');
+    expect(projects.getByRole('heading', { name: 'PhotoWise AI' })).toBeInTheDocument();
+    expect(projects.queryByRole('heading', { name: 'AnesthAI SafeDose' })).not.toBeInTheDocument();
+    await user.click(projects.getByRole('button', { name: 'Clear filters' }));
+    expect(projects.getByRole('status')).toHaveTextContent('19 of 19 projects');
+    expect(projects.getByRole('link', { name: 'View case study: CodeImpact AI' })).toHaveAttribute('href', '/projects/codeimpact-ai');
+    expect(projects.queryByRole('link', { name: 'CodeImpact AI GitHub repository' })).not.toBeInTheDocument();
+  });
+
   it('switches skill categories in the interactive carousel', async () => {
     const user = userEvent.setup();
     render(<App />);
@@ -51,7 +69,11 @@ describe('Portfolio App', () => {
     const { unmount } = render(<App />);
     await user.click(screen.getByRole('button', { name: 'Choose portfolio theme' }));
     const paletteGroup = screen.getByRole('group', { name: 'Color themes' });
-    expect(within(paletteGroup).getAllByRole('button')).toHaveLength(14);
+    expect(within(paletteGroup).getAllByRole('button')).toHaveLength(36);
+    await user.click(screen.getByRole('button', { name: 'Green' }));
+    expect(within(paletteGroup).getAllByRole('button')).toHaveLength(6);
+    await user.type(screen.getByRole('searchbox', { name: 'Search color themes' }), 'Emerald');
+    expect(within(paletteGroup).getAllByRole('button')).toHaveLength(1);
     await user.click(within(paletteGroup).getByRole('button', { name: 'Emerald' }));
     expect(document.documentElement.dataset.palette).toBe('emerald');
     expect(localStorage.getItem('ms_portfolio_palette')).toBe('emerald');

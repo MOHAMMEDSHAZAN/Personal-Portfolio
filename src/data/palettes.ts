@@ -14,11 +14,41 @@ export const PALETTES = [
   { id: 'indigo', name: 'Cosmic Indigo', color: '#6366F1' },
   { id: 'silver', name: 'Platinum', color: '#CBD5E1', chroma: 0.21 },
   { id: 'graphite', name: 'Graphite', color: '#71717A', chroma: 0.08 },
+  { id: 'amethyst', name: 'Amethyst', color: '#A855F7', chroma: 0.8 },
+  { id: 'lavender', name: 'Lavender Mist', color: '#B4A0ED', chroma: 0.48 },
+  { id: 'plum', name: 'Velvet Plum', color: '#782E83', chroma: 0.64 },
+  { id: 'periwinkle', name: 'Periwinkle', color: '#818CF8', chroma: 0.68 },
+  { id: 'arctic', name: 'Arctic Cyan', color: '#22D3EE', chroma: 0.82 },
+  { id: 'azure', name: 'Azure', color: '#3B82F6', chroma: 0.78 },
+  { id: 'navy', name: 'Midnight Navy', color: '#385878', chroma: 0.46 },
+  { id: 'turquoise', name: 'Turquoise', color: '#2DD4BF', chroma: 0.72 },
+  { id: 'mint', name: 'Mint Crystal', color: '#6EE7B7', chroma: 0.56 },
+  { id: 'forest', name: 'Forest Jade', color: '#15803D', chroma: 0.85 },
+  { id: 'olive', name: 'Olive Silk', color: '#8A9348', chroma: 0.49 },
+  { id: 'chartreuse', name: 'Electric Lime', color: '#A3E635', chroma: 0.88 },
+  { id: 'sunflower', name: 'Solar Yellow', color: '#EAB308', chroma: 0.9 },
+  { id: 'bronze', name: 'Antique Bronze', color: '#B4854A', chroma: 0.54 },
+  { id: 'peach', name: 'Peach Pearl', color: '#F6A77A', chroma: 0.57 },
+  { id: 'coral', name: 'Coral Ember', color: '#F97066', chroma: 0.82 },
+  { id: 'crimson', name: 'Crimson', color: '#C81E1E', chroma: 0.87 },
+  { id: 'burgundy', name: 'Burgundy', color: '#8F2848', chroma: 0.6 },
+  { id: 'magenta', name: 'Electric Magenta', color: '#E600A9', chroma: 0.95 },
+  { id: 'blush', name: 'Blush Silk', color: '#DB9BB8', chroma: 0.47 },
+  { id: 'sand', name: 'Ivory Sand', color: '#D0B99B', chroma: 0.26 },
+  { id: 'obsidian', name: 'Obsidian', color: '#45454B', chroma: 0.035 },
 ] as const;
 
 export type PaletteId = (typeof PALETTES)[number]['id'] | 'custom';
 export const DEFAULT_PALETTE: PaletteId = 'violet';
 export const DEFAULT_CUSTOM_COLOR = '#A78BFA';
+
+export const PALETTE_FAMILIES = {
+  'Violet & pink': ['violet', 'amethyst', 'lavender', 'plum', 'periwinkle', 'indigo', 'rose', 'orchid', 'magenta', 'blush'],
+  'Blue & cyan': ['sapphire', 'ocean', 'arctic', 'azure', 'navy', 'teal', 'turquoise'],
+  'Green': ['emerald', 'lime', 'mint', 'forest', 'olive', 'chartreuse'],
+  'Warm & metallic': ['amber', 'copper', 'ruby', 'sunflower', 'bronze', 'peach', 'coral', 'crimson', 'burgundy'],
+  'Neutral': ['silver', 'graphite', 'sand', 'obsidian'],
+} as const;
 
 export function isPaletteId(value: string | null): value is PaletteId {
   return value === 'custom' || PALETTES.some(palette => palette.id === value);

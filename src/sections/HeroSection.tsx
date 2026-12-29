@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, MapPin } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 
 export function HeroSection() {
   const prefersReduced = useReducedMotion();
+  const navigate = useNavigate();
+  const location = useLocation();
   const [roleIndex, setRoleIndex] = useState(0);
 
   useEffect(() => {
@@ -15,9 +18,10 @@ export function HeroSection() {
     return () => window.clearInterval(id);
   }, [prefersReduced]);
 
-  const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({
-    behavior: prefersReduced ? 'auto' : 'smooth',
-  });
+  const scrollTo = (id: string) => {
+    if (location.hash !== '#' + id) navigate('/#' + id);
+    else document.getElementById(id)?.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
+  };
 
   return (
     <section id="home" className="signature-hero">

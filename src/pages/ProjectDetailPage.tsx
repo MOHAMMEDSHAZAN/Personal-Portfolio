@@ -117,7 +117,12 @@ export function ProjectDetailPage() {
         </header>
 
         {/* Visual */}
-        <ProjectVisual project={project} className="mb-12 min-h-[260px]" />
+        {project.slug === 'anesthai-safedose' ? (
+          <figure className="mb-12 overflow-hidden rounded-2xl border border-midnight-border bg-midnight-card">
+            <img src="/projects/anesthai-dashboard.webp" alt="AnesthAI SafeDose command center with synthetic demonstration data" width={1400} height={788} className="w-full" decoding="async" />
+            <figcaption className="px-4 py-3 text-xs text-text-secondary">Actual application screenshot from the academic project report. Synthetic demonstration data, not a clinical deployment.</figcaption>
+          </figure>
+        ) : <ProjectVisual project={project} className="mb-12 min-h-[260px]" />}
 
         {/* Overview & Problem */}
         <div className="grid gap-6 md:grid-cols-2">
