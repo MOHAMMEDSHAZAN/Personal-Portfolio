@@ -43,7 +43,7 @@ export const SKILLS: SkillItem[] = [
     symbol: 'JV',
     accent: '#F59E0B',
     purpose: 'Object-oriented backend engineering, algorithms, and enterprise services.',
-    projects: ['CrisisVerse AI', 'Advanced Java EventApp'],
+    projects: ['CrisisVerse AI'],
     evidence: 'Spring Boot backend services, Servlets, JDBC, and DSA coursework.',
   },
   {
@@ -100,7 +100,7 @@ export const SKILLS: SkillItem[] = [
     symbol: 'H5',
     accent: '#F97316',
     purpose: 'Semantic document structure, accessibility landmarks, and SEO markup.',
-    projects: ['Personal Portfolio', 'Quran Website', 'TaskNova'],
+    projects: ['Personal Portfolio', 'TaskNova'],
     evidence: 'Accessible semantic markup with ARIA labels and structured data.',
   },
   {
@@ -203,7 +203,7 @@ export const SKILLS: SkillItem[] = [
     symbol: 'ML',
     accent: '#22D3EE',
     purpose: 'Supervised classification, regression, forecasting, and risk scoring.',
-    projects: ['AnesthAI SafeDose', 'TradeSphere', 'HeartCheck DL', 'ALS Voice Screening'],
+    projects: ['AnesthAI SafeDose', 'TradeSphere'],
     evidence: 'NPTEL IIT Madras ML certification and academic ML projects.',
   },
   {
@@ -214,7 +214,7 @@ export const SKILLS: SkillItem[] = [
     symbol: 'SK',
     accent: '#F59E0B',
     purpose: 'Preprocessing pipelines, model training, cross-validation, and metrics.',
-    projects: ['AnesthAI SafeDose', 'TradeSphere', 'ALS Voice Screening'],
+    projects: ['AnesthAI SafeDose', 'TradeSphere'],
     evidence: 'Feature scaling, evaluation reports, and classical baseline models.',
   },
   {
@@ -258,7 +258,7 @@ export const SKILLS: SkillItem[] = [
     symbol: 'PT',
     accent: '#EE4C2C',
     purpose: 'Neural architectures, LSTM sequence forecasting, and computer vision.',
-    projects: ['TradeSphere', 'RetinaGuard AI', 'HeartCheck DL'],
+    projects: ['TradeSphere'],
     evidence: 'Deep Learning certification (TensorFlow/PyTorch) and academic prototypes.',
   },
 
@@ -271,7 +271,7 @@ export const SKILLS: SkillItem[] = [
     symbol: 'MY',
     accent: '#00758F',
     purpose: 'Structured relational storage and analytical transaction querying.',
-    projects: ['FinTech Payment Analytics', 'Advanced Java EventApp'],
+    projects: ['FinTech Payment Analytics'],
     evidence: 'MySQL 8.0+ analytical schema with SQLite fallback support.',
   },
   {
@@ -363,7 +363,7 @@ export const SKILLS: SkillItem[] = [
     symbol: 'CS',
     accent: '#6366F1',
     purpose: 'Foundational computer science principles for reliable systems design.',
-    projects: ['OpsSentinel AI', 'AnesthAI SafeDose', 'Advanced Java EventApp'],
+    projects: ['OpsSentinel AI', 'AnesthAI SafeDose'],
     evidence: '9.27 CGPA through 6th semester at KSIT (VTU).',
   },
 

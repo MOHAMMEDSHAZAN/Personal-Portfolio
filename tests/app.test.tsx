@@ -45,19 +45,22 @@ describe('Portfolio App', () => {
     await user.click(within(projects.getByRole('group', { name: 'AnesthAI application screenshots' })).getByRole('button', { name: 'Dashboard' }));
     expect(projects.getByRole('img', { name: /Actual AnesthAI SafeDose perioperative/i })).toHaveAttribute('src', '/projects/anesthai-dashboard.webp');
     expect(within(projects.getByRole('group', { name: 'AnesthAI application screenshots' })).getByRole('button', { name: 'Dashboard' })).toHaveAttribute('aria-pressed', 'true');
-    expect(projects.getByRole('status')).toHaveTextContent('20 of 20 projects');
+    expect(projects.getByRole('status')).toHaveTextContent('13 of 13 projects');
     expect(projects.getByRole('heading', { name: 'Veloura' })).toBeInTheDocument();
+    for (const title of ['RetinaGuard AI', 'PhotoWise AI', 'HeartCheck DL', 'ALS Voice Screening', 'SmartGig', 'Quran Website', 'Advanced Java EventApp']) {
+      expect(projects.queryByRole('heading', { name: title })).not.toBeInTheDocument();
+    }
     await user.click(projects.getByRole('button', { name: 'Public repositories' }));
     expect(projects.queryByRole('heading', { name: 'Veloura' })).not.toBeInTheDocument();
     await user.click(projects.getByRole('button', { name: 'All work' }));
     await user.click(projects.getByRole('button', { name: 'List' }));
     expect(projects.getByRole('button', { name: 'List' })).toHaveAttribute('aria-pressed', 'true');
-    await user.type(projects.getByRole('searchbox', { name: 'Search projects' }), 'PhotoWise AI');
-    expect(projects.getByRole('status')).toHaveTextContent('1 of 20 projects');
-    expect(projects.getByRole('heading', { name: 'PhotoWise AI' })).toBeInTheDocument();
+    await user.type(projects.getByRole('searchbox', { name: 'Search projects' }), 'TaskNova');
+    expect(projects.getByRole('status')).toHaveTextContent('1 of 13 projects');
+    expect(projects.getByRole('heading', { name: 'TaskNova' })).toBeInTheDocument();
     expect(projects.queryByRole('heading', { name: 'AnesthAI SafeDose' })).not.toBeInTheDocument();
     await user.click(projects.getByRole('button', { name: 'Clear filters' }));
-    expect(projects.getByRole('status')).toHaveTextContent('20 of 20 projects');
+    expect(projects.getByRole('status')).toHaveTextContent('13 of 13 projects');
     expect(projects.getByRole('link', { name: 'View case study: CodeImpact AI' })).toHaveAttribute('href', '/projects/codeimpact-ai');
     expect(projects.queryByRole('link', { name: 'CodeImpact AI GitHub repository' })).not.toBeInTheDocument();
   });

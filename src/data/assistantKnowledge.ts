@@ -41,14 +41,14 @@ export const ASSISTANT_KNOWLEDGE: KnowledgeEntry[] = [
     question: 'Does he have Java development experience?',
     keywords: ['java', 'spring', 'spring boot', 'servlet', 'jdbc', 'oop'],
     answer:
-      'Yes. Java is one of his core programming languages. He used Java and Spring Boot in CrisisVerse AI (an interactive 3D disaster-response simulation platform) and built Advanced Java EventApp using Java Servlets, JDBC, and relational SQL storage, alongside OOP and DSA coursework.',
+      'Yes. Java is one of his core programming languages. He used Java and Spring Boot in CrisisVerse AI (an interactive 3D disaster-response simulation platform) and has Java Servlets, JDBC, relational SQL, OOP and DSA coursework experience.',
   },
   {
     id: 'ai-ml',
     question: 'Show his AI and ML projects.',
     keywords: ['ai', 'ml', 'machine learning', 'deep learning', 'artificial intelligence', 'lstm'],
     answer:
-      'Public AI/ML projects: AnesthAI SafeDose (clinical decision support), OpsSentinel AI (anomaly detection & RCA), CrisisVerse AI (3D simulation & optimization), and TradeSphere (LSTM & Linear Regression stock analytics). Additional project case studies include RetinaGuard AI (SIH 2026), HeartCheck DL, ALS Voice Screening, PhotoWise AI, CodeImpact AI, and TestPilot AI.',
+      'Public AI/ML projects: AnesthAI SafeDose (clinical decision support), OpsSentinel AI (anomaly detection & RCA), CrisisVerse AI (3D simulation & optimization), and TradeSphere (LSTM & Linear Regression stock analytics). Additional project case studies include CodeImpact AI, TestPilot AI, and HireVerse AI.',
   },
   {
     id: 'contact',
