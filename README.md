@@ -112,6 +112,6 @@ Choose **Themes** in the navigation to select 36 curated palettes or any custom 
 
 The portfolio highlights AnesthAI SafeDose with actual landing-page and application-dashboard screenshots from its public repository QA/report (synthetic demonstration data). All other projects use original domain-specific graphic emblems rather than pretending to display actual screenshots. Search, category filters, gallery/list views, direct case study routes and public repository/demo links are retained. The theme selector offers searchable palettes grouped by color family and a custom color picker.
 
-### Final typography and résumé
+### Signature typography and résumé
 
-All portfolio text uses the system Times New Roman family, with Times/Liberation Serif/serif fallbacks on devices without it. The original PDF and application screenshots retain their own typography. The résumé PDF is the supplied original file, downloadable directly with an accessible image preview. The project gallery uses a theme-tinted pale exhibition canvas, dark illustrated cards, and an interactive AnesthAI home/dashboard selector.
+The original portfolio type system is restored: Caveat for handwritten greetings, Barlow Condensed for expressive display headings, Space Grotesk for supporting headings, Inter for readable interface text, and JetBrains Mono for technical labels. The original PDF and application screenshots retain their own typography. The résumé PDF is the supplied original file, downloadable directly with an accessible image preview. The project gallery uses a theme-tinted pale exhibition canvas, dark illustrated cards, and an interactive AnesthAI home/dashboard selector.

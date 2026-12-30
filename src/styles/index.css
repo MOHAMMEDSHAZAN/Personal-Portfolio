@@ -605,33 +605,8 @@ main#main-content>section[id]{scroll-margin-top:72px;}
 .project-gallery-section .signature-section-header{margin-bottom:26px;}
 @media(max-width:700px){.project-gallery-section .signature-section-header{margin-bottom:22px;}.project-gallery-section .signature-section-header>p{font-size:14px;line-height:1.5;}.project-gallery-toolbar{gap:9px;margin-bottom:18px;}}
 
-/* Uniform classic editorial typography. The greeting keeps an italic character. */
-:root{--portfolio-font:"Times New Roman",Times,"Liberation Serif",serif;--accent-on-light:100 46 158;}
-html,body,#root,#root *,#root *::before,#root *::after{font-family:var(--portfolio-font)!important;}
-.signature-handwriting{font-style:italic;font-weight:400;letter-spacing:-.035em;transform:rotate(-2deg);}
-.signature-name{font-weight:700;line-height:.9;font-size:clamp(44px,6.65vw,100px);letter-spacing:-.045em;}
-.signature-navbar-brand{font-size:clamp(15px,1.55vw,23px);letter-spacing:.02em;font-weight:700;}
-.signature-section-title{line-height:.99;font-weight:700;font-size:clamp(42px,5.6vw,76px);letter-spacing:-.04em;}
-.signature-hero .signature-role{font-size:clamp(16px,1.55vw,23px);}
-.signature-hero-description{font-size:clamp(15px,1.15vw,18px);}
-.violet-opening-title{font-size:clamp(38px,14.2vw,206px);font-weight:700;line-height:.9;letter-spacing:-.035em;}
-.cinematic-scene-title{font-size:clamp(40px,10vw,140px);font-weight:700;letter-spacing:-.045em;white-space:normal;}
-.cinematic-nameplate h1{font-size:clamp(34px,6.7vw,100px);font-weight:700;letter-spacing:-.035em;line-height:.94;white-space:normal;}
-.cinematic-nameplate{width:min(95%,1040px);}
-.signature-skill-details h3{font-size:clamp(29px,4vw,48px);line-height:1.06;}
-.project-gallery-major .project-card-copy h3{font-size:clamp(36px,4.5vw,62px);line-height:.98;letter-spacing:-.045em;font-weight:700;}
-.project-card-copy h3{font-size:clamp(20px,2vw,26px);letter-spacing:-.02em;}
-.project-card-labels,.project-card-stack,.project-card-status,.project-card-actions{font-size:12px;}
-.project-card-description{font-size:14px;}
-.project-card-status,.project-card-stack span{font-size:12px;}
-.project-case-link,.project-secondary-link{font-size:13px;}
-.project-visibility,.project-card-disclaimer,.project-major-label{font-size:11px;}
-.project-major-features{font-size:14px;}
-.theme-swatch{font-size:13px;}
-.theme-family-filter button{font-size:12px;}
-.theme-search input{font-size:14px;}
-.theme-panel-heading h2{font-size:19px;}
-.theme-panel-heading p{font-size:13px;}
+/* Accessible accent for the light project exhibition. */
+:root{--accent-on-light:100 46 158;}
 
 /* A pale exhibition canvas with themed dark cards; distinct from the hero. */
 .project-gallery-section,html.light .project-gallery-section{
@@ -670,7 +645,7 @@ html,body,#root,#root *,#root *::before,#root *::after{font-family:var(--portfol
 .resume-exhibition{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.85fr);gap:clamp(20px,4vw,50px);padding:clamp(20px,4vw,44px);align-items:start;}
 .resume-copy{min-width:0;}
 .resume-heading-icon{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--border-glow);background:rgb(var(--accent-primary) / .15);color:rgb(var(--accent-secondary));border-radius:12px;margin-bottom:16px;}
-.resume-copy h3{font-size:clamp(32px,4.2vw,54px);line-height:1;letter-spacing:-.04em;color:var(--text-primary);font-weight:700;}
+.resume-copy h3{font-family:'Barlow Condensed','Arial Narrow','Space Grotesk',sans-serif;font-size:clamp(32px,4.2vw,54px);line-height:1;letter-spacing:-.015em;color:var(--text-primary);font-weight:800;}
 .resume-qualification{color:rgb(var(--accent-secondary));font-size:19px;line-height:1.25;margin-top:10px;}
 .resume-education{font-size:15px;line-height:1.5;color:var(--text-secondary);margin-top:8px;}
 .resume-summary{font-size:17px;line-height:1.55;color:var(--text-secondary);margin-top:20px;}
@@ -691,14 +666,9 @@ html,body,#root,#root *,#root *::before,#root *::after{font-family:var(--portfol
 .resume-document>a:hover{transform:translateY(-4px);}
 .resume-document img{width:100%;height:auto;display:block;}
 .resume-document figcaption{margin-top:10px;color:var(--text-secondary);text-align:center;font-size:13px;}
-@media(max-width:850px){.signature-name{font-size:clamp(44px,8.8vw,83px);}.cinematic-nameplate h1{font-size:clamp(32px,7.1vw,66px);}}
 @media(max-width:700px){
- .signature-name{font-size:clamp(38px,11.1vw,72px);line-height:.93;}.signature-navbar-brand{font-size:clamp(13px,3.45vw,18px);}
- .signature-section-title{font-size:clamp(37px,9.5vw,53px);}
- .violet-opening-title{font-size:clamp(35px,14vw,85px);}.cinematic-nameplate h1{font-size:clamp(28px,8vw,45px);}.cinematic-scene-title{font-size:clamp(35px,10vw,60px);}
  .resume-exhibition{grid-template-columns:minmax(0,1fr);}.resume-summary-grid{gap:8px;}.resume-summary-grid>div{padding:11px;}.resume-actions a{font-size:14px;padding:10px;}
- .anesthai-screen-controls button{font-size:13px;}.project-gallery-major .project-card-copy h3{font-size:clamp(33px,9vw,48px);}
- .project-card-copy h3{font-size:23px;}.project-card-description{font-size:13px;}
+ .anesthai-screen-controls button{font-size:13px;}
 }
-@media(max-width:370px){.resume-summary-grid{grid-template-columns:1fr;}.signature-navbar-brand{letter-spacing:0;}.signature-name{font-size:clamp(34px,10.8vw,42px);}.theme-swatch{font-size:12px;}}
+@media(max-width:370px){.resume-summary-grid{grid-template-columns:1fr;}}
 @media(prefers-reduced-motion:reduce){.resume-document>a:hover{transform:none;}}
