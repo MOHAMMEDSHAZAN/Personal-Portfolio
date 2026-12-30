@@ -608,22 +608,10 @@ main#main-content>section[id]{scroll-margin-top:72px;}
 /* Accessible accent for the light project exhibition. */
 :root{--accent-on-light:100 46 158;}
 
-/* A pale exhibition canvas with themed dark cards; distinct from the hero. */
-.project-gallery-section,html.light .project-gallery-section{
-  --text-primary:hsl(var(--theme-hue) calc(18% * var(--theme-chroma)) 11%);
-  --text-secondary:hsl(var(--theme-hue) calc(14% * var(--theme-chroma)) 34%);
-  --bg-card:hsl(var(--theme-hue) calc(25% * var(--theme-chroma)) 98%);
-  --bg-secondary:hsl(var(--theme-hue) calc(20% * var(--theme-chroma)) 94%);
-  --border-subtle:hsl(var(--theme-hue) calc(22% * var(--theme-chroma)) 22% / .15);
-  --border-glow:hsl(var(--theme-hue) calc(50% * var(--theme-chroma)) 40% / .42);
-  --accent-secondary:var(--accent-on-light);
-  background:radial-gradient(ellipse at 96% 0%,hsl(var(--theme-hue) calc(35% * var(--theme-chroma)) 86% / .64),transparent 50%),hsl(var(--theme-hue) calc(20% * var(--theme-chroma)) 95%);
-  color:var(--text-primary);
-}
+/* Exhibition shares the same full-site palette and appearance as the rest of the page. */
 .project-gallery-section .signature-section-title,.project-gallery-section .project-gallery-group-heading h3{color:var(--text-primary);}
-.project-gallery-section .signature-section-title span{color:rgb(var(--accent-on-light));}
-.project-gallery-section .project-gallery-card{box-shadow:0 16px 35px -21px #201a35a0;}
-.project-gallery-section .project-gallery-card:hover{box-shadow:0 18px 38px -18px hsl(var(--theme-hue) calc(52% * var(--theme-chroma)) 37% / .46);}
+.project-gallery-section .signature-section-title span{color:rgb(var(--accent-secondary));}
+.project-gallery-section .project-gallery-card:hover{box-shadow:0 18px 38px -18px rgb(var(--accent-primary) / .4);}
 .project-gallery-section .project-gallery-filter button[aria-pressed=true]{color:#fff;}
 .project-gallery-major .project-card-description{font-size:16px;line-height:1.45;}
 .project-gallery-major .project-card-actions{margin-top:16px;}
@@ -820,3 +808,196 @@ main#main-content>section[id]{scroll-margin-top:72px;}
 @media(max-width:1199px){.project-gallery-grid:not(.project-gallery-list){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.project-gallery-grid:not(.project-gallery-list){grid-template-columns:minmax(0,1fr)}.project-gallery-grid:not(.project-gallery-list) .product-experience{min-height:0}.project-gallery-grid:not(.project-gallery-list) .product-screenshot img{max-height:none}.project-gallery-card:not(.project-gallery-major){padding:13px}.project-visibility-filter button{font-size:11px}.project-card-actions a,.product-preview-tabs button,.product-screen-buttons button{min-height:40px}}
 @media(prefers-reduced-motion:reduce){.resume-flip-inner{transition:none}}
+
+/* One appearance system for all portfolio-owned surfaces. Original screenshots,
+   certificate artwork, résumé pages and technology logos retain their authentic colors. */
+:root {
+  color-scheme: dark;
+  --surface-panel: var(--bg-secondary);
+  --surface-card: var(--bg-card);
+  --theme-ink: rgb(var(--accent-secondary));
+  --theme-soft: color-mix(in srgb, var(--bg-card) 85%, var(--theme-swatch));
+  --theme-highlight: color-mix(in srgb, var(--bg-elevated) 76%, var(--theme-swatch));
+  --theme-glow: color-mix(in srgb, var(--theme-swatch) 21%, transparent);
+  --theme-depth: hsl(var(--theme-hue) calc(38% * var(--theme-chroma)) 5% / .45);
+  --theme-caution: #f6dba4;
+}
+html.light {
+  color-scheme: light;
+  --bg-card: hsl(var(--theme-hue) calc(34% * var(--theme-chroma)) 98%);
+  --glass-bg: hsl(var(--theme-hue) calc(30% * var(--theme-chroma)) 98% / .88);
+  --theme-soft: color-mix(in srgb, var(--bg-card) 92%, var(--theme-swatch));
+  --theme-highlight: color-mix(in srgb, var(--bg-elevated) 87%, var(--theme-swatch));
+  --theme-glow: color-mix(in srgb, var(--theme-swatch) 17%, transparent);
+  --theme-depth: hsl(var(--theme-hue) calc(30% * var(--theme-chroma)) 25% / .18);
+  --theme-caution: #855407;
+}
+.signature-hero,.signature-intro.violet-intro { color:var(--text-primary); }
+.signature-hero .signature-name>span:first-child,.signature-hero .signature-handwriting,
+.cinematic-nameplate h1,.cinematic-nameplate .signature-handwriting {color:var(--text-primary);}
+.signature-name>span:nth-child(2) {
+  background:linear-gradient(110deg,var(--theme-ink),rgb(var(--accent-tertiary)));
+  background-clip:text;-webkit-background-clip:text;color:transparent;
+}
+.signature-period,.signature-role span,.signature-eyebrow,.signature-dot {color:var(--theme-ink);}
+.signature-dot { background:var(--theme-ink);box-shadow:0 0 12px var(--theme-glow); }
+.signature-role,.signature-hero-description,.signature-photo-label,.signature-hero-footer,
+.signature-hero-footer button,.signature-socials>span {color:var(--text-secondary);}
+.signature-photo-caption,.violet-portrait-tag,.signature-hero .signature-secondary{
+  background:var(--glass-bg);border-color:var(--border-glow);color:var(--text-primary);
+}
+.signature-photo-caption strong {color:var(--text-primary)}
+.signature-photo-caption small {color:var(--text-secondary)}
+.signature-hero .signature-secondary:hover,.signature-socials>a:hover,.signature-socials>button:hover {
+  background:var(--theme-highlight);border-color:var(--border-glow);color:var(--theme-ink);
+}
+.signature-socials>a,.signature-socials>button {border-color:var(--border-subtle);color:var(--text-primary);}
+.signature-hero-footer{border-color:var(--border-subtle)}
+html.light .signature-hero {
+  background:var(--bg-primary);
+}
+html.light .signature-hero-glow {
+  background:radial-gradient(ellipse at 25% 52%,var(--theme-glow),transparent 48%),
+    radial-gradient(ellipse at 90% 7%,var(--theme-glow),transparent 55%),
+    linear-gradient(120deg,var(--bg-primary),var(--bg-secondary) 62%,var(--bg-primary));
+}
+html.light .signature-orbit i {border-color:var(--border-glow)}
+html.light .violet-portrait-halo {
+  background:radial-gradient(ellipse at 50% 35%,var(--theme-glow),transparent 80%);
+  border-color:var(--border-glow);box-shadow:inset 0 0 70px var(--theme-glow),0 0 60px var(--theme-glow);
+}
+html.light .signature-intro.violet-intro {
+  background:radial-gradient(ellipse at 50% 45%,var(--theme-glow),transparent 64%),var(--bg-primary);
+}
+html.light .violet-opening-title {color:var(--theme-ink);filter:none}
+html.light .violet-opening-title span:nth-child(n+5),html.light .cinematic-scene-title,
+html.light .violet-intro-initials,html.light .violet-portrait-watermark {-webkit-text-stroke:1px var(--theme-ink)}
+.cinematic-nameplate h1 span,.violet-opening-subtitle,.signature-intro-brand,.cinematic-nameplate p:last-child{color:var(--theme-ink)}
+html.light .cinematic-nameplate{filter:none}
+html.light .cinematic-nameplate h1{text-shadow:none}
+.violet-intro-controls .signature-skip,.violet-sound-start{
+  background:var(--bg-card);border-color:var(--border-glow);color:var(--text-primary);
+}
+
+/* Skill stage and cards follow the selected palette; individual technology marks
+   remain recognizable in their own brand colors. */
+.theme-skill-glow{background:var(--theme-glow)}
+.signature-skill-panel{
+  background:radial-gradient(ellipse at 50% 18%,var(--theme-glow),transparent 60%),var(--bg-secondary);
+}
+.signature-skill-orbit-card{
+  background:linear-gradient(150deg,var(--bg-card),var(--bg-secondary));
+  border-color:var(--border-subtle);color:var(--text-primary);box-shadow:0 10px 26px var(--theme-depth);
+}
+.signature-skill-orbit-card small {color:var(--text-secondary)}
+.signature-skill-orbit-card.is-current{
+  background:linear-gradient(150deg,var(--theme-highlight),var(--bg-card));
+  border-color:var(--border-glow);box-shadow:0 0 36px var(--theme-glow);
+}
+.signature-skill-orbit-card:hover{border-color:var(--theme-ink)}
+
+/* Shared project catalog, screenshot chrome and interactive case-study previews. */
+.project-gallery-section{
+  background:radial-gradient(ellipse at 95% 2%,var(--theme-glow),transparent 48%),var(--bg-secondary);
+}
+html.light .project-gallery-section{
+  background:radial-gradient(ellipse at 95% 2%,var(--theme-glow),transparent 48%),var(--bg-secondary);
+}
+.project-gallery-card{
+  --tile-accent:var(--theme-ink);
+  background:linear-gradient(145deg,var(--bg-elevated),var(--bg-card) 75%);
+  border-color:var(--border-subtle);color:var(--text-primary);box-shadow:0 10px 30px -15px var(--theme-depth);
+}
+.project-gallery-major{
+  background:radial-gradient(ellipse at 88% 25%,var(--theme-glow),transparent 63%),
+    linear-gradient(135deg,var(--bg-elevated),var(--bg-card));
+}
+.project-gallery-card:hover,.project-gallery-card:focus-within{border-color:var(--border-glow);}
+.project-card-copy h3,.project-card-stack span{color:var(--text-primary)}
+.project-visibility,.project-card-description,.project-card-status,.project-major-features,
+.project-secondary-link,.project-preview-caption,.anesthai-preview-caption{color:var(--text-secondary)}
+.project-major-label {background:var(--theme-button-start);color:#fff}
+.project-card-stack span{background:var(--theme-soft);border-color:var(--border-subtle)}
+.project-card-disclaimer{color:var(--theme-caution)}
+.project-card-actions{border-color:var(--border-subtle)}
+.project-case-link:hover,.project-secondary-link:hover{color:var(--theme-ink)}
+.project-gallery-major .project-case-link:hover{color:white}
+.project-preview-device{
+  background:var(--bg-secondary);border-color:var(--border-glow);box-shadow:0 12px 30px var(--theme-depth),0 0 20px var(--theme-glow);
+}
+.project-preview-topbar {color:var(--text-secondary)}
+.project-preview-topbar span{background:var(--text-secondary)}
+.project-preview-topbar span:first-child{background:var(--theme-ink)}
+.anesthai-screen-controls button,.anesthai-screenshot-detail .anesthai-screen-controls button{
+  background:var(--bg-elevated);border-color:var(--border-subtle);color:var(--text-primary)
+}
+.anesthai-screen-controls button[aria-pressed=true],.anesthai-screenshot-detail .anesthai-screen-controls button[aria-pressed=true]{
+  background:var(--theme-button-start);color:#fff;border-color:var(--theme-button-end)
+}
+.anesthai-preview-caption a,.anesthai-screenshot-detail .anesthai-preview-caption a{color:var(--theme-ink)}
+.project-visibility-filter button{background:var(--bg-card)}
+.project-visibility-filter button[aria-pressed=true]{background:var(--theme-button-start)}
+
+.product-experience{
+  --product-tint:var(--theme-swatch);
+  --product-ink:var(--theme-ink);
+  border-color:var(--border-glow);background:var(--bg-secondary);color:var(--text-primary);
+}
+.product-preview-header,.product-preview-tabs{
+  background:var(--bg-card);border-color:var(--border-subtle);
+}
+.product-preview-kind,.product-screen-caption,.product-feature-stage small,.product-mini-stack,
+.product-preview-note,.product-next-step{color:var(--text-secondary)}
+.product-preview-tabs button,.product-screen-buttons button,.product-capability-controls button,
+.product-flow-track button,.project-interface-nav button,.project-interface-hero button,.project-interface-modules button{
+  background:var(--bg-elevated);color:var(--text-primary);border-color:var(--border-subtle);
+}
+.product-preview-tabs button[aria-pressed=true],.product-screen-buttons button[aria-pressed=true],
+.product-capability-controls button[aria-pressed=true],.product-flow-track button[aria-pressed=true]{
+  background:var(--theme-soft);color:var(--theme-ink);border-color:var(--border-glow);
+}
+.product-screenshot img{background:var(--bg-primary)}
+.product-feature-view,.product-flow-view,.project-interface-home{
+  background:radial-gradient(ellipse at 15% 0%,var(--theme-glow),transparent 75%),var(--bg-secondary);
+}
+.product-feature-stage{
+  border-color:var(--border-subtle);background:linear-gradient(115deg,var(--theme-soft),var(--bg-card));
+}
+.product-feature-stage strong,.project-interface-nav span,.project-interface-hero strong{color:var(--text-primary)}
+.project-interface-nav{border-color:var(--border-subtle)}
+.project-interface-graphic{background:var(--theme-highlight);border-color:var(--border-glow);color:var(--theme-ink)}
+.project-interface-modules button:hover,.project-interface-nav button:hover,.project-interface-hero button:hover{border-color:var(--theme-ink)}
+
+/* The document itself stays original; its surrounding viewer and résumé cover do not. */
+.certificate-card-thumb,.certificate-viewer-image{background:var(--bg-primary)}
+.certificate-card-thumb span{background:var(--theme-button-start);border-color:var(--theme-button-end);color:white}
+.certificate-viewer::backdrop{background:color-mix(in srgb,var(--bg-primary) 80%,#000 20%);backdrop-filter:blur(8px)}
+.certificate-viewer-shell,.certificate-viewer-header,.certificate-viewer-footer{
+  background:var(--bg-card);color:var(--text-primary)
+}
+.certificate-viewer-header h3{color:var(--text-primary)}
+.certificate-viewer-header p{color:var(--text-secondary)}
+.certificate-viewer-header .certificate-viewer-kicker{color:var(--theme-ink)!important}
+.certificate-viewer-header button,.certificate-viewer-footer button,.certificate-viewer-footer a{
+  background:var(--bg-elevated);color:var(--text-primary);border-color:var(--border-subtle);
+}
+.certificate-viewer-header button:hover,.certificate-viewer-footer button:hover,.certificate-viewer-footer a:hover{border-color:var(--border-glow);color:var(--theme-ink)}
+.resume-flip-back{
+  background:radial-gradient(ellipse at 70% 20%,var(--theme-glow),transparent 70%),linear-gradient(140deg,var(--bg-elevated),var(--bg-card));
+  color:var(--text-primary);
+}
+.resume-flip-back .signature-handwriting{color:var(--theme-ink)}
+.resume-flip-back small{color:var(--text-secondary)}
+.resume-back-line{background:var(--theme-ink)}
+
+/* The supplied professional portrait retains its original neutral background
+   and proportions. Only the surrounding frame and glow follow the theme. */
+.signature-portrait-frame.violet-portrait-stage img,
+.cinematic-portrait-scene .violet-intro-portrait img {
+  left:50%;bottom:0;translate:-50% 0;
+  width:auto;height:auto;max-width:92%;max-height:100%;
+  object-fit:contain;object-position:center bottom;
+  border-radius:clamp(18px,4vw,44px) clamp(28px,6vw,76px) 16px 16px;
+  mask-image:linear-gradient(to bottom,#000 0%,#000 86%,transparent 100%);
+  border:1px solid var(--border-glow);
+}

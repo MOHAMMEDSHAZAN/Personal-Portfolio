@@ -85,12 +85,26 @@ function hslToRgb(hue: number, saturation: number, lightness: number): string {
   return rgb.map(value => Math.round((value + m) * 255)).join(' ');
 }
 
+// Keep white labels legible on every accent, including bright custom hues.
+function whiteContrast(rgb: string): number {
+  const [r, g, b] = rgb.split(' ').map(value => {
+    const v = Number(value) / 255;
+    return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
+  });
+  return 1.05 / (.2126 * r + .7152 * g + .0722 * b + .05);
+}
+
 export function themeVariables(id: PaletteId, customColor: string, mode: 'dark' | 'light') {
   const color = paletteColor(id, customColor);
   const { hue, saturation } = hueFromHex(color);
   const preset = PALETTES.find(item => item.id === id);
   const chroma = preset && 'chroma' in preset ? preset.chroma : id === 'custom' ? Math.max(.04, Math.min(1, saturation / .75)) : 1;
-  const primaryLightness = hue >= 35 && hue <= 175 ? .33 : .43;
+  let primaryLightness = hue >= 35 && hue <= 175 ? .33 : .43;
+  while (Math.min(
+    whiteContrast(hslToRgb(hue, .8 * chroma, primaryLightness)),
+    whiteContrast(hslToRgb(hue, .75 * chroma, primaryLightness)),
+    whiteContrast(hslToRgb((hue + 12) % 360, .82 * chroma, primaryLightness + .04)),
+  ) < 4.6) primaryLightness -= .01;
   const primary = hslToRgb(hue, .8 * chroma, primaryLightness);
   const secondary = hslToRgb(hue, .82 * chroma, mode === 'dark' ? .83 : .31);
   const tertiary = hslToRgb(hue, .7 * chroma, mode === 'dark' ? .72 : .38);

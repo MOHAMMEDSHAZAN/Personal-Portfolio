@@ -96,6 +96,7 @@ describe('Portfolio App', () => {
     expect(within(paletteGroup).getAllByRole('button')).toHaveLength(1);
     await user.click(within(paletteGroup).getByRole('button', { name: 'Emerald' }));
     expect(document.documentElement.dataset.palette).toBe('emerald');
+    expect(document.documentElement.style.getPropertyValue('--theme-swatch')).toBe('#10B981');
     expect(localStorage.getItem('ms_portfolio_palette')).toBe('emerald');
     expect(within(paletteGroup).getByRole('button', { name: 'Emerald' })).toHaveAttribute('aria-pressed', 'true');
     unmount();
@@ -112,9 +113,12 @@ describe('Portfolio App', () => {
     expect(localStorage.getItem('ms_portfolio_custom_color')).toBe('#f97316');
     await user.click(screen.getByRole('button', { name: 'Switch to light theme' }));
     expect(document.documentElement).toHaveClass('light');
+    expect(document.documentElement.dataset.theme).toBe('light');
+    expect(document.documentElement.style.colorScheme).toBe('light');
     expect(document.documentElement.dataset.palette).toBe('custom');
     await user.click(screen.getByRole('button', { name: 'Switch to dark theme' }));
     expect(document.documentElement).toHaveClass('dark');
+    expect(document.documentElement.dataset.theme).toBe('dark');
   });
 
   it('plays a sound for navigation clicks and persists the mute preference', async () => {

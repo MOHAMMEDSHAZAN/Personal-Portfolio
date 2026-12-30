@@ -16,6 +16,7 @@ const cert = (id: string, title: string, issuer: string, category: CertificateIt
 });
 
 export const CERTIFICATES: CertificateItem[] = [
+  cert('nptel-big-data', 'Big Data Computing', 'NPTEL · IIT Kanpur', 'Cloud & DB', 'August–October 2026', 'Elite certification · 72% consolidated score · 8-week NPTEL course.'),
   cert('nptel-ml', 'Introduction to Machine Learning', 'NPTEL · IIT Madras', 'AI & ML', 'January–April 2026', '12-week NPTEL online certification.'),
   cert('dl-tf-pt', 'Deep Learning with Tensorflow and Pytorch', 'Simplilearn SkillUp', 'AI & ML', '9 May 2026', 'Course completion.'),
   cert('prompt-eng', 'Prompt Engineering with ChatGPT', 'Simplilearn SkillUp', 'AI & ML', '27 March 2026', 'Course completion.'),

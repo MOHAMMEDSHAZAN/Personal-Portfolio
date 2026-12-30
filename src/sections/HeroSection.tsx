@@ -37,7 +37,7 @@ export function HeroSection() {
           <div className="signature-portrait-frame violet-portrait-stage">
             <div className="violet-portrait-halo" aria-hidden="true" />
             <span className="violet-portrait-watermark" aria-hidden="true">MS</span>
-            <motion.img src={PROFILE.cutoutPath} alt="Mohammed Shazan — portrait cutout"
+            <motion.img src={PROFILE.cutoutPath} alt="Mohammed Shazan — professional portrait"
               initial={prefersReduced ? false : { opacity: 0, y: 42, scale: .91 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ type: 'spring', stiffness: 105, damping: 18, delay: .25 }} />

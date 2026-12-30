@@ -8,8 +8,13 @@ describe('Original certificate gallery', () => {
   it('shows all supplied original certificate previews and opens a full-size document', async () => {
     const user = userEvent.setup();
     render(<CertificationsSection />);
-    expect(CERTIFICATES).toHaveLength(13);
-    expect(screen.getAllByRole('img')).toHaveLength(13);
+    expect(CERTIFICATES).toHaveLength(14);
+    expect(screen.getAllByRole('img')).toHaveLength(14);
+    await user.click(screen.getByRole('button', { name: /Big Data Computing original certificate thumbnail/i }));
+    const bda = screen.getByRole('dialog', { name: /Big Data Computing certificate preview/i });
+    expect(within(bda).getByRole('img')).toHaveAttribute('src', '/certificates/nptel-big-data.webp');
+    expect(within(bda).getByRole('link', { name: 'Full size' })).toHaveAttribute('href', '/certificates/nptel-big-data.webp');
+    await user.click(within(bda).getByRole('button', { name: 'Close certificate preview' }));
     await user.click(screen.getByRole('button', { name: /Introduction to Machine Learning original certificate thumbnail/i }));
     const dialog = screen.getByRole('dialog', { name: /Introduction to Machine Learning certificate preview/i });
     expect(within(dialog).getByRole('img')).toHaveAttribute('src', '/certificates/nptel-ml.webp');

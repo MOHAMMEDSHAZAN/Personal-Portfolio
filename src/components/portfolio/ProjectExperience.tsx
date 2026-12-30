@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react';
+import { useState } from 'react';
 import { Activity, ArrowDown, ArrowUpRight, Blocks, CheckCircle2, ChevronLeft, ChevronRight, Code2, Cpu, Eye, Gamepad2, HeartPulse, Layers3, Network, ShieldCheck, ShoppingBag, Wallet, Workflow } from 'lucide-react';
 import type { ProjectItem } from '../../data/projects';
 
@@ -50,7 +50,6 @@ export function ProjectExperience({ project, detail = false }: { project: Projec
   const moveFeature = (direction: number) => setFeatureIndex((index) => (index + direction + features.length) % features.length);
   return (
     <section className={`product-experience ${detail ? 'product-experience-detail' : ''}`}
-      style={{ '--product-tint': project.accentSecondary } as CSSProperties}
       aria-label={`${project.title} interactive project preview`}>
       <div className="product-preview-header">
         <div className="product-preview-brand"><Icon size={16} /><span>{project.title}</span></div>

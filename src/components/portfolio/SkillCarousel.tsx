@@ -73,8 +73,7 @@ export function SkillCarousel() {
       {activeSkill && (
         <div className="signature-skill-panel relative overflow-hidden rounded-2xl p-4 sm:p-8 lg:p-10">
           <div
-            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full blur-[110px]"
-            style={{ backgroundColor: `${activeSkill.accent}28` }}
+            className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full blur-[110px] theme-skill-glow"
           />
 
           <div className="signature-skill-stage" aria-label="Technology carousel">
@@ -86,7 +85,6 @@ export function SkillCarousel() {
                   key={skill.id}
                   type="button"
                   className={`signature-skill-orbit-card ${offset === 0 ? 'is-current' : ''} offset-${offset + 2}`}
-                  style={{ '--skill-accent': skill.accent } as React.CSSProperties}
                   onClick={() => setActiveIndex(index)}
                   aria-label={`Show ${skill.name}`}
                   aria-pressed={offset === 0}

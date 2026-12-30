@@ -52,7 +52,7 @@ export function ThemeSelector({ theme, palette, customColor, onPaletteChange, on
       {open && (
         <section id={panelId} className="theme-popover" aria-label="Appearance settings">
           <div className="theme-panel-heading">
-            <div><h2>Personalize your view</h2><p>{PALETTES.length} signature colors · {activeName} selected</p></div>
+            <div><h2>Personalize your view</h2><p>{PALETTES.length} full-site themes · {activeName} selected</p></div>
             <button type="button" className="theme-panel-close" aria-label="Close theme selector" onClick={close}><X size={17} /></button>
           </div>
           <div className="theme-search">

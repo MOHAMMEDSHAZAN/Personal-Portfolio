@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import { DEFAULT_CUSTOM_COLOR, DEFAULT_PALETTE, isPaletteId, themeVariables, validHex, type PaletteId } from '../data/palettes';
 
 export type ThemeMode = 'dark' | 'light';
@@ -22,12 +22,16 @@ export function useTheme() {
     return validHex(value) ? value : DEFAULT_CUSTOM_COLOR;
   });
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = document.documentElement;
     root.classList.toggle('light', theme === 'light');
     root.classList.toggle('dark', theme === 'dark');
     root.dataset.palette = palette;
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme;
     Object.entries(themeVariables(palette, customColor, theme)).forEach(([key, value]) => root.style.setProperty(key, value));
+    const themeColor = document.querySelector<HTMLMetaElement>('meta[name=theme-color]');
+    if (themeColor) themeColor.content = getComputedStyle(root).backgroundColor;
     try {
       localStorage.setItem(STORAGE_KEY, theme);
       localStorage.setItem(PALETTE_KEY, palette);
