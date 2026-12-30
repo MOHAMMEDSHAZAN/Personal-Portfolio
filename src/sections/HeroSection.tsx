@@ -29,7 +29,7 @@ export function HeroSection() {
       <div className="signature-orbit" aria-hidden="true"><i /><i /><i /></div>
       <div className="signature-hero-grid">
         <motion.div
-          initial={prefersReduced ? false : { opacity: 0, x: -22 }}
+          initial={prefersReduced ? false : { opacity: 0, x: 22 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: .7 }}
           className="signature-portrait"
@@ -45,7 +45,7 @@ export function HeroSection() {
           </div>
           <div className="signature-photo-caption">
             <span className="signature-dot" />
-            <div><strong>9.27 CGPA</strong><small>B.E. CSE · KSIT</small></div>
+            <div><strong>9.27 CGPA</strong><small>Through Semester 6 · KSIT</small></div>
           </div>
           <div className="signature-photo-label">BENGALURU · INDIA</div>
         </motion.div>
@@ -63,7 +63,7 @@ export function HeroSection() {
           </h1>
           <p className="signature-role" aria-live="polite">{PROFILE.rotatingRoles[roleIndex]} <span aria-hidden="true">/</span> Building intelligent systems</p>
           <p className="signature-hero-description">
-            Final-year Computer Science &amp; Engineering student building reliable software, full-stack applications, and practical AI/ML solutions using Java, Python, React and FastAPI.
+            Final-year Computer Science &amp; Engineering student (7th semester completed), building reliable software, full-stack applications, and practical AI/ML solutions using Java, Python, React and FastAPI.
           </p>
           <div className="signature-actions">
             <button type="button" className="signature-primary" onClick={() => scrollTo('projects')}>Explore My Projects <ArrowUpRight size={18} /></button>
