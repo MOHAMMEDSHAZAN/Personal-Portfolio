@@ -10,7 +10,7 @@ export type ProjectCategory =
   | 'Education'
   | 'Java';
 
-export type ProjectVisibility = 'Public' | 'Private (Sanitized Case Study)';
+export type ProjectVisibility = 'Public' | 'Private (Sanitized Case Study)' | 'Source not publicly available';
 
 export interface ArchitectureLayer {
   label: string;
@@ -560,7 +560,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     filters: ['Full-Stack', 'Artificial Intelligence', 'Machine Learning', 'FinTech'],
     featured: true,
     visibility: 'Public',
-    status: 'Completed Academic/Personal Project',
+    status: 'Public forecasting code · Dashboard described in résumé',
     disclaimer:
       'Experimental model outputs are strictly for educational analytics and do NOT constitute financial advice or guaranteed investment performance.',
     githubUrl: 'https://github.com/MOHAMMEDSHAZAN/TradeSphere',
@@ -575,7 +575,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       'Compare Linear Regression and LSTM forecasting experiments on historical series.',
     ],
     contributions: [
-      'Built the Python ML forecasting scripts and React dashboard integration.',
+      'Developed Python forecasting scripts; the React dashboard is described in the résumé and repository README, but its frontend code was not available in the public repository.',
     ],
     keyFeatures: [
       'Historical market data visualization',
@@ -590,7 +590,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     solutions: [
       'Positioned predictions strictly as experimental educational outputs with baseline comparisons.',
     ],
-    testingNotes: 'Verified data preprocessing and model training scripts against historical ticker CSVs.',
+    testingNotes: 'Public repository contains the Python preprocessing, model training, and evaluation script. No fresh end-to-end model run or React dashboard verification is claimed.',
     limitations: [
       'Historical forecasting cannot account for unforeseen market shocks or live news events.',
     ],
@@ -600,7 +600,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     architecture: [
       {
         label: 'Frontend',
-        items: ['React Dashboard', 'Trend Charts', 'Portfolio Tracker'],
+        items: ['React dashboard (résumé-described)', 'Trend charts', 'Portfolio tracker (résumé-described)'],
         accent: '#22C55E',
       },
       {
@@ -622,6 +622,39 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     ],
     visualType: 'tradesphere',
   },
+  {
+    slug: 'veloura',
+    title: 'Veloura',
+    subtitle: 'Wardrobe-first fashion discovery and commerce prototype',
+    categoryLabel: 'Full-Stack / Commerce',
+    filters: ['Full-Stack'],
+    featured: true,
+    visibility: 'Private (Sanitized Case Study)',
+    status: 'Interactive prototype',
+    liveDemoUrl: 'https://veloura-style-studio.azuredhole16384.chatgpt.site/',
+    liveDemoNote: 'Public prototype with simulated checkout; no live payment processing.',
+    accentPrimary: '#7C3AED',
+    accentSecondary: '#C4B5FD',
+    summary: 'A responsive fashion discovery experience combining a searchable catalog, wardrobe planning, styling preferences, comparisons and a simulated checkout.',
+    problemStatement: 'Fashion discovery and wardrobe planning are often disconnected, making it harder to compare styles and plan coordinated outfits.',
+    objectives: ['Unify product discovery with wardrobe-first styling', 'Support search, filters, and saved preferences', 'Provide a responsive, local-first demonstration experience'],
+    contributions: ['Designed the wardrobe and catalog discovery flows', 'Implemented the responsive prototype and guest persistence'],
+    keyFeatures: ['Searchable and filterable fashion catalog', 'Wardrobe, occasion and palette-based styling', 'Wishlist and product comparisons', 'Simulated checkout and guest persistence'],
+    technologies: ['Flutter', 'Dart', 'Cloudflare Workers', 'D1'],
+    challenges: ['Keep browsing and saved preferences consistent across screen sizes'],
+    solutions: ['Use local-first state and a responsive web experience'],
+    testingNotes: 'Prototype capabilities documented in the project README; production readiness has not been independently verified.',
+    limitations: ['Demonstration checkout only; no real payments', 'Private source; only the public prototype is linked'],
+    futureImprovements: ['Extend cross-device wardrobe synchronization and accessibility testing'],
+    architecture: [
+      { label: 'Responsive experience', items: ['Flutter', 'Dart', 'Web PWA'], accent: '#C4B5FD' },
+      { label: 'Account services', items: ['Cloudflare Workers', 'D1'], accent: '#7C3AED' },
+      { label: 'Demo session', items: ['Guest preferences', 'Local-first state'], accent: '#C4B5FD' },
+    ],
+    workflow: ['Discover styles', 'Filter and compare', 'Save wardrobe preferences', 'Preview simulated checkout'],
+    visualType: 'generic',
+  },
+
 ];
 
 export const ADDITIONAL_PROJECTS: ProjectItem[] = [
@@ -765,7 +798,7 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
     categoryLabel: 'Healthcare AI / Research',
     filters: ['Healthcare', 'Artificial Intelligence', 'Machine Learning'],
     featured: false,
-    visibility: 'Private (Sanitized Case Study)',
+    visibility: 'Source not publicly available',
     status: 'Hackathon / Research Concept',
     disclaimer: 'Research screening concept only; not a clinically approved diagnostic device.',
     accentPrimary: '#22D3EE',
@@ -793,7 +826,7 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
     categoryLabel: 'Machine Learning / Utilities',
     filters: ['Machine Learning', 'Artificial Intelligence'],
     featured: false,
-    visibility: 'Private (Sanitized Case Study)',
+    visibility: 'Source not publicly available',
     status: 'Personal Project',
     accentPrimary: '#F59E0B',
     accentSecondary: '#22D3EE',
@@ -819,7 +852,7 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
     categoryLabel: 'Healthcare / Machine Learning',
     filters: ['Healthcare', 'Machine Learning'],
     featured: false,
-    visibility: 'Private (Sanitized Case Study)',
+    visibility: 'Source not publicly available',
     status: 'Academic Research Prototype',
     disclaimer: 'Academic ML experiment only — not medical advice or clinical diagnosis.',
     accentPrimary: '#EF4444',
@@ -846,7 +879,7 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
     categoryLabel: 'Healthcare / Machine Learning',
     filters: ['Healthcare', 'Machine Learning'],
     featured: false,
-    visibility: 'Private (Sanitized Case Study)',
+    visibility: 'Source not publicly available',
     status: 'Experimental Research',
     disclaimer: 'Experimental academic study only — not a medical diagnostic instrument.',
     accentPrimary: '#6366F1',
@@ -873,7 +906,7 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
     categoryLabel: 'Full-Stack / Web App',
     filters: ['Full-Stack'],
     featured: false,
-    visibility: 'Private (Sanitized Case Study)',
+    visibility: 'Source not publicly available',
     status: 'Academic / Personal App',
     accentPrimary: '#22C55E',
     accentSecondary: '#2563EB',
@@ -899,7 +932,7 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
     categoryLabel: 'Education / Web',
     filters: ['Education', 'Full-Stack'],
     featured: false,
-    visibility: 'Private (Sanitized Case Study)',
+    visibility: 'Source not publicly available',
     status: 'Personal Educational Project',
     accentPrimary: '#10B981',
     accentSecondary: '#F59E0B',
@@ -925,7 +958,7 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
     categoryLabel: 'Java / Backend',
     filters: ['Java', 'Full-Stack'],
     featured: false,
-    visibility: 'Private (Sanitized Case Study)',
+    visibility: 'Source not publicly available',
     status: 'Academic Coursework Project',
     accentPrimary: '#F59E0B',
     accentSecondary: '#EF4444',

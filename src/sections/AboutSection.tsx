@@ -57,7 +57,7 @@ export function AboutSection() {
                 </div>
                 <div>
                   <h3 className="font-display text-lg font-bold text-text-primary">Education</h3>
-                  <p className="font-mono text-[11px] text-accent-cyan">Verified Academic Record</p>
+                  <p className="font-mono text-[11px] text-accent-cyan">Academic record (résumé)</p>
                 </div>
               </div>
               <p className="font-medium text-text-primary">{PROFILE.education.degree}</p>
@@ -75,7 +75,7 @@ export function AboutSection() {
                 </div>
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-wider text-text-secondary">
-                    Graduation
+                    Expected graduation
                   </p>
                   <p className="font-display text-2xl font-bold text-text-primary">
                     {PROFILE.education.graduationYear}

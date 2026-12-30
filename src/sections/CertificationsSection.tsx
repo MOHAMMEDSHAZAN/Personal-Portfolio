@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Award, FileText } from 'lucide-react';
+import { FileText, Maximize2 } from 'lucide-react';
 import {
   CERT_CATEGORIES,
   CERTIFICATES,
@@ -22,6 +22,9 @@ export function CertificationsSection() {
     [category],
   );
 
+  const selectedIndex = selected ? filtered.findIndex(c => c.id === selected.id) : -1;
+  const move = (direction: number) => { if (selectedIndex >= 0 && filtered.length) setSelected(filtered[(selectedIndex + direction + filtered.length) % filtered.length]); };
+
   return (
     <section
       id="achievements"
@@ -32,7 +35,7 @@ export function CertificationsSection() {
           <SectionHeader
             eyebrow="Credentials & Research"
             title="Certifications, Achievements & Research"
-            subtitle="Filterable gallery of verified learning certificates and internship credentials. Select any card to inspect details or link the official certificate asset."
+            subtitle="Browse my course completion and participation certificates. Select a certificate to view the original document."
           />
         </Reveal>
 
@@ -43,6 +46,7 @@ export function CertificationsSection() {
               key={cat}
               type="button"
               onClick={() => setCategory(cat)}
+              aria-pressed={category === cat}
               className={cn(
                 'rounded-full border px-3.5 py-1.5 font-mono text-xs transition',
                 category === cat
@@ -62,20 +66,16 @@ export function CertificationsSection() {
               key={cert.id}
               type="button"
               onClick={() => setSelected(cert)}
-              className="glass-panel glass-panel-hover flex flex-col rounded-2xl p-5 text-left"
+              className="glass-panel glass-panel-hover flex flex-col rounded-2xl p-4 text-left certificate-card"
             >
-              <div className="mb-3 flex items-center justify-between gap-2">
-                <Award className="h-5 w-5 text-accent-cyan" />
-                <Badge variant="default">{cert.category}</Badge>
+              <div className="certificate-card-thumb">
+                <img src={cert.assetPath} alt={`${cert.title} original certificate thumbnail`} loading="lazy" decoding="async" />
+                <span><Maximize2 size={14}/> View certificate</span>
               </div>
-              <h3 className="font-display text-base font-bold text-text-primary">{cert.title}</h3>
+              <div className="mt-4 flex items-center justify-between gap-2"><Badge variant="default">{cert.category}</Badge><span className="text-[11px] text-text-secondary">{cert.issueDate}</span></div>
+              <h3 className="mt-3 font-display text-base font-bold text-text-primary">{cert.title}</h3>
               <p className="mt-1 text-xs text-text-secondary">{cert.issuer}</p>
-              <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-text-secondary">
-                {cert.notes}
-              </p>
-              <span className="mt-4 font-mono text-[10px] text-accent-cyan">
-                Inspect details &rarr;
-              </span>
+              <p className="mt-3 text-xs leading-relaxed text-text-secondary">{cert.notes}</p>
             </button>
           ))}
         </div>
@@ -89,7 +89,7 @@ export function CertificationsSection() {
               </div>
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-wider text-accent-cyan">
-                  Research &amp; Publications
+                  Research Presentation
                 </p>
                 <h3 className="font-display text-xl font-bold text-text-primary">
                   {RESEARCH_ENTRY.title}
@@ -109,7 +109,7 @@ export function CertificationsSection() {
         </Reveal>
       </div>
 
-      <CertModal certificate={selected} onClose={() => setSelected(null)} />
+      <CertModal certificate={selected} onClose={() => setSelected(null)} onPrevious={() => move(-1)} onNext={() => move(1)} position={`${selectedIndex + 1} of ${filtered.length}`} />
     </section>
   );
 }

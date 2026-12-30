@@ -38,7 +38,7 @@ describe('Interactive project experiences', () => {
     const user = userEvent.setup();
     render(<MemoryRouter initialEntries={['/projects/opssentinel-ai']}><Routes><Route path="/projects/:slug" element={<ProjectDetailPage />} /></Routes></MemoryRouter>);
     const preview = within(screen.getByRole('region', { name: 'OpsSentinel AI interactive project preview' }));
-    expect(preview.getByRole('img', { name: /Actual OpsSentinel AI Executive overview/i })).toHaveAttribute('src', '/projects/ops-overview.webp');
+    expect(preview.getByRole('img', { name: /Actual OpsSentinel AI Home page/i })).toHaveAttribute('src', '/projects/ops-home.webp');
     await user.click(preview.getByRole('button', { name: 'Incident management' }));
     expect(preview.getByRole('img', { name: /Actual OpsSentinel AI Incident management/i })).toHaveAttribute('src', '/projects/ops-incidents.webp');
     await user.click(preview.getByRole('button', { name: 'Workflow' }));
@@ -47,13 +47,14 @@ describe('Interactive project experiences', () => {
     expect(preview.getByText(/Not a running application/)).toBeInTheDocument();
   });
 
-  it('navigates private project capabilities without exposing screenshots', async () => {
+  it('navigates private project capabilities while keeping the source repository private', async () => {
     const { default: userEvent } = await import('@testing-library/user-event');
     const { within } = await import('@testing-library/react');
     const user = userEvent.setup();
     render(<MemoryRouter initialEntries={['/projects/codeimpact-ai']}><Routes><Route path="/projects/:slug" element={<ProjectDetailPage />} /></Routes></MemoryRouter>);
     const preview = within(screen.getByRole('region', { name: 'CodeImpact AI interactive project preview' }));
-    expect(preview.queryByRole('button', { name: 'Screens' })).not.toBeInTheDocument();
+    expect(preview.getByRole('img', { name: /Actual CodeImpact AI Home page/i })).toHaveAttribute('src', '/projects/codeimpact-home.webp');
+    await user.click(preview.getByRole('button', { name: 'Features' }));
     expect(preview.getByText('Capability 1 of 5')).toBeInTheDocument();
     await user.click(preview.getByRole('button', { name: 'Next CodeImpact AI capability' }));
     expect(preview.getByText('Capability 2 of 5')).toBeInTheDocument();

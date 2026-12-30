@@ -20,14 +20,14 @@ export const ASSISTANT_KNOWLEDGE: KnowledgeEntry[] = [
     question: "What is Shazan's strongest project?",
     keywords: ['strongest', 'best', 'flagship', 'major', 'top project', 'portfolio highlight'],
     answer:
-      "Shazan's flagship academic project is AnesthAI SafeDose — a full-stack clinical decision-support prototype combining Python, FastAPI, React, TypeScript, SQLite, scikit-learn, XGBoost, and Explainable AI using VitalDB, MIMIC-IV, and MIT-BIH Arrhythmia datasets. His strongest deployed enterprise systems project is OpsSentinel AI (AIOps/SRE/DevSecOps).",
+      "Shazan's flagship academic project is AnesthAI SafeDose — a full-stack clinical decision-support prototype combining Python, FastAPI, React, TypeScript, SQLite, scikit-learn, XGBoost, and Explainable AI using VitalDB, MIMIC-IV, and MIT-BIH Arrhythmia datasets. OpsSentinel AI is another public project with a deployed demonstration.",
   },
   {
     id: 'technologies',
     question: 'What technologies does he work with?',
     keywords: ['tech', 'stack', 'technologies', 'languages', 'skills', 'tools', 'framework'],
     answer:
-      'Core languages: Java, Python, TypeScript, SQL. Frontend: React, HTML5, CSS3, Tailwind CSS, Vite. Backend: FastAPI, SQLAlchemy, Pydantic, JWT, Spring Boot (CrisisVerse AI). AI/ML: scikit-learn, XGBoost, NumPy, Pandas, Explainable AI (currently expanding Deep Learning/PyTorch). Databases: MySQL, SQLite, PostgreSQL. Tooling: Git, GitHub Actions, Docker, Pytest, Vitest, Playwright.',
+      'His résumé lists Java, Python, C, TypeScript, HTML, DSA, DBMS, OS, Computer Networks, OOP, Machine Learning, Deep Learning, LSTM, scikit-learn, React, Node.js, FastAPI, MySQL, MongoDB, SQLite, SQL, Git, GitHub, Linux, Jupyter, VS Code and Streamlit. The portfolio also describes tools used in individual projects.',
   },
   {
     id: 'anesthai',
@@ -48,7 +48,7 @@ export const ASSISTANT_KNOWLEDGE: KnowledgeEntry[] = [
     question: 'Show his AI and ML projects.',
     keywords: ['ai', 'ml', 'machine learning', 'deep learning', 'artificial intelligence', 'lstm'],
     answer:
-      'Public AI/ML projects: AnesthAI SafeDose (clinical decision support), OpsSentinel AI (anomaly detection & RCA), CrisisVerse AI (3D simulation & optimization), and TradeSphere (LSTM & Linear Regression stock analytics). Academic/private research includes RetinaGuard AI (SIH 2026), HeartCheck DL, ALS Voice Screening, PhotoWise AI, CodeImpact AI, and TestPilot AI.',
+      'Public AI/ML projects: AnesthAI SafeDose (clinical decision support), OpsSentinel AI (anomaly detection & RCA), CrisisVerse AI (3D simulation & optimization), and TradeSphere (LSTM & Linear Regression stock analytics). Additional project case studies include RetinaGuard AI (SIH 2026), HeartCheck DL, ALS Voice Screening, PhotoWise AI, CodeImpact AI, and TestPilot AI.',
   },
   {
     id: 'contact',
@@ -62,14 +62,14 @@ export const ASSISTANT_KNOWLEDGE: KnowledgeEntry[] = [
     question: 'What is his educational background?',
     keywords: ['education', 'college', 'degree', 'cgpa', 'ksit', 'vtu', 'graduation', '2027'],
     answer:
-      'Mohammed Shazan is a final-year B.E. Computer Science and Engineering student at K. S. Institute of Technology, Bengaluru (Visvesvaraya Technological University), graduating in 2027 with a 9.27 CGPA through the sixth semester.',
+      'Mohammed Shazan is a final-year B.E. Computer Science and Engineering student at K. S. Institute of Technology, Bengaluru (Visvesvaraya Technological University), expecting to graduate in 2027 with a 9.27 CGPA through the sixth semester.',
   },
   {
     id: 'internship',
     question: 'Does he have internship experience?',
     keywords: ['internship', 'experience', 'sap', 'microsoft', 'techsaksham', 'work'],
     answer:
-      'He completed the SAP & Microsoft TechSaksham Virtual Internship from February to March 2025, focusing on applied AI/ML, cloud readiness, and practical software engineering fundamentals. He does not claim fabricated corporate full-time employment.',
+      'The current résumé does not list an internship. His portfolio documents academic projects, certified coursework and hackathon participation. Contact him for updated internship details.',
   },
 ];
 

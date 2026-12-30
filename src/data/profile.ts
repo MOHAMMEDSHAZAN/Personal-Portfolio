@@ -5,11 +5,10 @@ export const PROFILE = {
   roleHeadline: 'Aspiring Software Engineer | Full-Stack Developer | AI/ML Developer',
   tagline: 'Engineering intelligent solutions for real-world problems.',
   rotatingRoles: [
-    'Software Engineer',
-    'Full-Stack Developer',
-    'AI/ML Developer',
-    'Java Developer',
-    'Python Developer',
+    'Aspiring Software Engineer',
+    'Full-Stack Development',
+    'AI & Machine Learning',
+    'Java & Python',
   ],
   heroIntro:
     'I am a final-year Computer Science and Engineering student at K. S. Institute of Technology, Bengaluru, passionate about building scalable software applications, intelligent systems, and impactful products using Java, Python, React, FastAPI, and machine learning.',

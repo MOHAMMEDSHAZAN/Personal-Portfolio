@@ -24,7 +24,7 @@ export function ProjectDetailPage() {
       document.title = `${project.title} | Mohammed Shazan`;
     }
     return () => {
-      document.title = 'Mohammed Shazan | Software Engineer, Full-Stack & AI/ML Developer';
+      document.title = 'Mohammed Shazan | Aspiring Software Engineer, Full-Stack & AI/ML Developer';
     };
   }, [project]);
 
@@ -66,7 +66,7 @@ export function ProjectDetailPage() {
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <Badge variant="cyan">{project.categoryLabel}</Badge>
             <Badge variant={project.visibility === 'Public' ? 'success' : 'warning'}>
-              {project.visibility === 'Private (Sanitized Case Study)' && (
+              {project.visibility !== 'Public' && (
                 <Lock className="h-3 w-3" />
               )}
               {project.status}

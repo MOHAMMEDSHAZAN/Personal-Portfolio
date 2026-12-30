@@ -252,7 +252,7 @@ export const SKILLS: SkillItem[] = [
   },
   {
     id: 'pytorch-dl',
-    name: 'Deep Learning & PyTorch',
+    name: 'Deep Learning',
     category: 'AI & Machine Learning',
     tier: 'Currently Learning',
     symbol: 'PT',
@@ -307,7 +307,7 @@ export const SKILLS: SkillItem[] = [
     accent: '#F97316',
     purpose: 'Version control, branching workflows, pull requests, and collaboration.',
     projects: ['All public and private repositories'],
-    evidence: 'Active repository history across 15+ projects on GitHub.',
+    evidence: 'Git and GitHub are listed on the résumé; public repositories show version history.',
   },
   {
     id: 'github-actions',
@@ -366,4 +366,13 @@ export const SKILLS: SkillItem[] = [
     projects: ['OpsSentinel AI', 'AnesthAI SafeDose', 'Advanced Java EventApp'],
     evidence: '9.27 CGPA through 6th semester at KSIT (VTU).',
   },
+
+  { id: 'c', name: 'C', category: 'Programming Languages', tier: 'Core', symbol: 'C', accent: '#64748B', purpose: 'Procedural programming and computer science fundamentals.', projects: [], evidence: 'Listed in the supplied résumé.' },
+  { id: 'nodejs', name: 'Node.js', category: 'Backend Development', tier: 'Project-Used', symbol: 'NJ', accent: '#22C55E', purpose: 'JavaScript server runtime.', projects: ['TaskNova'], evidence: 'Listed in the supplied résumé and TaskNova server project.' },
+  { id: 'lstm', name: 'LSTM', category: 'AI & Machine Learning', tier: 'Project-Used', symbol: 'ML', accent: '#8B5CF6', purpose: 'Experimental time-series forecasting.', projects: ['TradeSphere'], evidence: 'Public Python forecasting script and supplied résumé.' },
+  { id: 'mongodb', name: 'MongoDB', category: 'Databases', tier: 'Core', symbol: 'MD', accent: '#22C55E', purpose: 'Document database fundamentals.', projects: [], evidence: 'Résumé and original MongoDB Bootcamp certificate.' },
+  { id: 'linux', name: 'Linux', category: 'Developer Tools & Testing', tier: 'Core', symbol: 'LX', accent: '#F59E0B', purpose: 'Development and command-line workflows.', projects: [], evidence: 'Résumé and Unix Linux OS course certificate.' },
+  { id: 'jupyter', name: 'Jupyter Notebook', category: 'Developer Tools & Testing', tier: 'Core', symbol: 'JN', accent: '#F97316', purpose: 'Exploratory analysis and experiments.', projects: [], evidence: 'Listed on the supplied résumé.' },
+  { id: 'vscode', name: 'VS Code', category: 'Developer Tools & Testing', tier: 'Core', symbol: 'VS', accent: '#2563EB', purpose: 'Source editing and development.', projects: [], evidence: 'Listed on the supplied résumé.' },
+  { id: 'streamlit', name: 'Streamlit', category: 'Developer Tools & Testing', tier: 'Core', symbol: 'ST', accent: '#F43F5E', purpose: 'Python data app prototyping.', projects: [], evidence: 'Listed on the supplied résumé.' },
 ];

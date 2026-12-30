@@ -17,14 +17,14 @@ function ProjectLinks({ project }: { project: ProjectItem }) {
 }
 
 export function ProjectCard({ project, spotlight = false }: { project: ProjectItem; spotlight?: boolean }) {
-  const privateProject = project.visibility === 'Private (Sanitized Case Study)';
+  const privateProject = project.visibility !== 'Public';
   return (
     <article className={`project-gallery-card ${spotlight ? 'project-gallery-major' : ''}`}>
       {!spotlight && <ProjectExperience project={project} />}
       <div className="project-card-information">
         <div className="project-card-labels">
           {spotlight && <span className="project-major-label">Major academic project</span>}
-          <span className="project-visibility">{privateProject ? <Lock size={12} /> : <Github size={12} />}{privateProject ? 'Private case study' : 'Public project'}</span>
+          <span className="project-visibility">{privateProject ? <Lock size={12} /> : <Github size={12} />}{privateProject ? (project.visibility === 'Source not publicly available' ? 'Personal / academic case study' : 'Private case study') : 'Public project'}</span>
         </div>
         <div className="project-card-copy">
           <h3><Link className="project-title-link" to={`/projects/${project.slug}`}>{project.title}</Link></h3>

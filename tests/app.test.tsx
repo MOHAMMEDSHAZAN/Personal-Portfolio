@@ -42,28 +42,37 @@ describe('Portfolio App', () => {
     render(<App />);
     const projects = within(document.getElementById('projects')!);
     expect(projects.getByRole('img', { name: /Actual AnesthAI SafeDose home page/i })).toHaveAttribute('src', '/projects/anesthai-landing.webp');
-    await user.click(projects.getByRole('button', { name: 'Dashboard' }));
+    await user.click(within(projects.getByRole('group', { name: 'AnesthAI application screenshots' })).getByRole('button', { name: 'Dashboard' }));
     expect(projects.getByRole('img', { name: /Actual AnesthAI SafeDose perioperative/i })).toHaveAttribute('src', '/projects/anesthai-dashboard.webp');
-    expect(projects.getByRole('button', { name: 'Dashboard' })).toHaveAttribute('aria-pressed', 'true');
-    expect(projects.getByRole('status')).toHaveTextContent('19 of 19 projects');
+    expect(within(projects.getByRole('group', { name: 'AnesthAI application screenshots' })).getByRole('button', { name: 'Dashboard' })).toHaveAttribute('aria-pressed', 'true');
+    expect(projects.getByRole('status')).toHaveTextContent('20 of 20 projects');
+    expect(projects.getByRole('heading', { name: 'Veloura' })).toBeInTheDocument();
+    await user.click(projects.getByRole('button', { name: 'Public repositories' }));
+    expect(projects.queryByRole('heading', { name: 'Veloura' })).not.toBeInTheDocument();
+    await user.click(projects.getByRole('button', { name: 'All work' }));
     await user.click(projects.getByRole('button', { name: 'List' }));
     expect(projects.getByRole('button', { name: 'List' })).toHaveAttribute('aria-pressed', 'true');
     await user.type(projects.getByRole('searchbox', { name: 'Search projects' }), 'PhotoWise AI');
-    expect(projects.getByRole('status')).toHaveTextContent('1 of 19 projects');
+    expect(projects.getByRole('status')).toHaveTextContent('1 of 20 projects');
     expect(projects.getByRole('heading', { name: 'PhotoWise AI' })).toBeInTheDocument();
     expect(projects.queryByRole('heading', { name: 'AnesthAI SafeDose' })).not.toBeInTheDocument();
     await user.click(projects.getByRole('button', { name: 'Clear filters' }));
-    expect(projects.getByRole('status')).toHaveTextContent('19 of 19 projects');
+    expect(projects.getByRole('status')).toHaveTextContent('20 of 20 projects');
     expect(projects.getByRole('link', { name: 'View case study: CodeImpact AI' })).toHaveAttribute('href', '/projects/codeimpact-ai');
     expect(projects.queryByRole('link', { name: 'CodeImpact AI GitHub repository' })).not.toBeInTheDocument();
   });
 
-  it('provides the exact supplied resume PDF for viewing and download', () => {
+  it('provides the exact supplied resume PDF and flips to the recruiter summary', async () => {
+    const user = userEvent.setup();
     render(<App />);
     const resume = within(document.getElementById('resume')!);
     expect(resume.getByRole('link', { name: 'View PDF' })).toHaveAttribute('href', '/resume/Mohammed_Shazan_Resume.pdf');
     expect(resume.getByRole('link', { name: 'Download Resume' })).toHaveAttribute('download', 'Mohammed_Shazan_Resume.pdf');
     expect(resume.getByRole('img', { name: /Preview of Mohammed Shazan/i })).toHaveAttribute('src', '/resume/resume-preview.webp');
+    await user.click(resume.getByRole('button', { name: 'Flip résumé' }));
+    expect(resume.getByRole('button', { name: 'Show résumé' })).toHaveAttribute('aria-pressed', 'true');
+    await user.click(resume.getByRole('button', { name: 'Show résumé' }));
+    expect(resume.getByRole('img', { name: /Preview of Mohammed Shazan/i })).toBeInTheDocument();
   });
 
   it('switches skill categories in the interactive carousel', async () => {

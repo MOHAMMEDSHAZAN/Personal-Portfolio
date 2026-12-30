@@ -5,7 +5,7 @@ import { Badge } from '../components/ui/Badge';
 import { Reveal } from '../components/animations/Reveal';
 
 export function TimelineSection() {
-  const iconFor = (type: 'Education' | 'Internship' | 'Hackathon') => {
+  const iconFor = (type: 'Education' | 'Internship' | 'Hackathon' | 'Achievement') => {
     if (type === 'Education') return <GraduationCap className="h-4 w-4" />;
     if (type === 'Internship') return <Briefcase className="h-4 w-4" />;
     return <Trophy className="h-4 w-4" />;
@@ -20,8 +20,8 @@ export function TimelineSection() {
         <Reveal>
           <SectionHeader
             eyebrow="Journey"
-            title="Education, Internship & Hackathons"
-            subtitle="Verified academic progress, internship training, and hackathon participation — without inflated titles or fabricated employment claims."
+            title="Education & Achievements"
+            subtitle="Academic progress, research presentations, teamwork and professional development."
           />
         </Reveal>
 

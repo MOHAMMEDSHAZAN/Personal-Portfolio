@@ -60,7 +60,7 @@ export function CinematicIntro({ onComplete, onReveal, onStartSound, soundEnable
                 <motion.div className="cinematic-nameplate" initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .38, duration: .55 }}>
                   <p className="signature-handwriting">Hello, I'm</p>
                   <h1>MOHAMMED <span>SHAZAN.</span></h1>
-                  <p>Software Engineer · Full-Stack Developer · AI/ML</p>
+                  <p>Aspiring Software Engineer · Full-Stack · AI/ML</p>
                 </motion.div>
               </motion.div>
             )}

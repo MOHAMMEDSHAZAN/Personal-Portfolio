@@ -1,16 +1,34 @@
 import { useState, type CSSProperties } from 'react';
-import { Activity, ArrowDown, ArrowUpRight, Blocks, CheckCircle2, ChevronLeft, ChevronRight, Code2, Cpu, Eye, Gamepad2, HeartPulse, Layers3, Network, ShieldCheck, Wallet, Workflow } from 'lucide-react';
+import { Activity, ArrowDown, ArrowUpRight, Blocks, CheckCircle2, ChevronLeft, ChevronRight, Code2, Cpu, Eye, Gamepad2, HeartPulse, Layers3, Network, ShieldCheck, ShoppingBag, Wallet, Workflow } from 'lucide-react';
 import type { ProjectItem } from '../../data/projects';
 
 type Screen = { label: string; path: string; caption: string; width: number; height: number };
-const PUBLIC_SCREENS: Record<string, Screen[]> = {
+const PROJECT_SCREENS: Record<string, Screen[]> = {
   'opssentinel-ai': [
+    { label: 'Home page', path: '/projects/ops-home.webp', caption: 'Actual public landing page', width: 1200, height: 675 },
     { label: 'Executive overview', path: '/projects/ops-overview.webp', caption: 'Public demo workspace · Demonstration telemetry', width: 1200, height: 675 },
     { label: 'Incident management', path: '/projects/ops-incidents.webp', caption: 'Incident management & root-cause analysis · Demo workspace', width: 1200, height: 675 },
   ],
   'crisisverse-ai': [
     { label: 'Mission menu', path: '/projects/crisis-menu.webp', caption: 'Main menu · Fictional emergency-response simulation', width: 1200, height: 750 },
     { label: 'Algorithm lab', path: '/projects/crisis-lab.webp', caption: 'Algorithm visualization lab · Educational simulation', width: 1200, height: 750 },
+  ],
+  'codeimpact-ai': [
+    { label: 'Home page', path: '/projects/codeimpact-home.webp', caption: 'Actual development sign-in screen · Demonstration workspace', width: 1200, height: 750 },
+    { label: 'Dashboard', path: '/projects/codeimpact-dashboard.webp', caption: 'Actual empty demonstration dashboard · No repository data', width: 1071, height: 850 },
+  ],
+  'testpilot-ai': [
+    { label: 'Test runs', path: '/projects/testpilot-dashboard.webp', caption: 'Actual test-run dashboard · Bundled synthetic QA fixtures', width: 622, height: 850 },
+  ],
+  'assumptionzero': [
+    { label: 'Validation board', path: '/projects/assumptionzero-dashboard.webp', caption: 'Actual validation workspace · Synthetic demonstration work items', width: 853, height: 850 },
+  ],
+  'corpverse': [
+    { label: 'Home page', path: '/projects/corpverse-home.webp', caption: 'Actual training platform sign-in · Preview environment', width: 1200, height: 833 },
+    { label: 'Dashboard', path: '/projects/corpverse-dashboard.webp', caption: 'Actual fictional NovaPay training workspace', width: 1200, height: 833 },
+  ],
+  'tasknova': [
+    { label: 'Home page', path: '/projects/tasknova-home.webp', caption: 'Actual TaskNova public application landing page', width: 1200, height: 750 },
   ],
 };
 const ICONS = {
@@ -19,13 +37,13 @@ const ICONS = {
 };
 
 export function ProjectExperience({ project, detail = false }: { project: ProjectItem; detail?: boolean }) {
-  const screens = project.visibility === 'Public' ? PUBLIC_SCREENS[project.slug] ?? [] : [];
-  const [view, setView] = useState<'screens' | 'capabilities' | 'workflow'>(screens.length ? 'screens' : 'capabilities');
+  const screens = PROJECT_SCREENS[project.slug] ?? [];
+  const [view, setView] = useState<'screens' | 'home' | 'capabilities' | 'workflow'>(screens.length ? 'screens' : 'home');
   const [screenIndex, setScreenIndex] = useState(0);
   const [featureIndex, setFeatureIndex] = useState(0);
   const [stepIndex, setStepIndex] = useState(0);
   const screen = screens[screenIndex];
-  const Icon = ICONS[project.visualType];
+  const Icon = project.slug === 'veloura' ? ShoppingBag : ICONS[project.visualType];
   const features = project.keyFeatures;
   const workflow = project.workflow;
   const hasFlow = workflow.length > 0;
@@ -36,9 +54,10 @@ export function ProjectExperience({ project, detail = false }: { project: Projec
       aria-label={`${project.title} interactive project preview`}>
       <div className="product-preview-header">
         <div className="product-preview-brand"><Icon size={16} /><span>{project.title}</span></div>
-        <span className="product-preview-kind">{view === 'screens' ? 'Real screenshots' : 'Capability explorer'}</span>
+        <span className="product-preview-kind">{view === 'screens' ? 'Actual interface' : view === 'home' ? 'Illustrated homepage' : 'Capability explorer'}</span>
       </div>
       <div className="product-preview-tabs" role="group" aria-label={`${project.title} preview type`}>
+        {screens.length === 0 && <button type="button" aria-pressed={view === 'home'} onClick={() => setView('home')}><Blocks size={13} /> Home</button>}
         {screens.length > 0 && <button type="button" aria-pressed={view === 'screens'} onClick={() => setView('screens')}><Eye size={13} /> Screens</button>}
         <button type="button" aria-pressed={view === 'capabilities'} onClick={() => setView('capabilities')}><Layers3 size={13} /> Features</button>
         {hasFlow && <button type="button" aria-pressed={view === 'workflow'} onClick={() => setView('workflow')}><Workflow size={13} /> Workflow</button>}
@@ -53,6 +72,16 @@ export function ProjectExperience({ project, detail = false }: { project: Projec
             <div className="product-screen-caption"><span>{screen.caption}</span><a href={screen.path} target="_blank" rel="noreferrer" aria-label={`Enlarge ${project.title} ${screen.label} screenshot`}>Enlarge <ArrowUpRight size={12} /></a></div>
           </figcaption>
         </figure>
+      ) : view === 'home' ? (
+        <div className="project-interface-home">
+          <div className="project-interface-nav"><span><Icon size={15} /> {project.title}</span><button type="button" onClick={() => setView('capabilities')}>Explore <ArrowUpRight size={12}/></button></div>
+          <div className="project-interface-hero">
+            <div><p>{project.categoryLabel}</p><strong>{project.subtitle}</strong><button type="button" onClick={() => setView('capabilities')}>Discover capabilities <ArrowUpRight size={13}/></button></div>
+            <div className="project-interface-graphic" aria-hidden="true"><Icon size={36} /><div className="project-interface-orbit" /><div className="project-interface-orbit second" /></div>
+          </div>
+          <div className="project-interface-modules">{features.slice(0,3).map((feature,index)=><button type="button" key={feature} onClick={()=>{setFeatureIndex(index);setView('capabilities')}}><CheckCircle2 size={14}/><span>{feature}</span><ArrowUpRight size={11}/></button>)}</div>
+          <div className="product-preview-note">Portfolio illustration of documented features · Not an actual application screenshot</div>
+        </div>
       ) : view === 'workflow' && hasFlow ? (
         <div className="product-flow-view">
           <div className="product-flow-track" role="group" aria-label={`${project.title} workflow steps`}>

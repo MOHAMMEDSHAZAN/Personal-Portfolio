@@ -1,9 +1,11 @@
-import { ArrowUpRight, Download, FileText, Github, Linkedin, Mail } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowUpRight, Download, FileText, Github, Linkedin, Mail, RotateCcw } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { Reveal } from '../components/animations/Reveal';
 
 export function ResumeSection() {
+  const [flipped, setFlipped] = useState(false);
   return (
     <section id="resume" className="relative border-t border-midnight-border bg-midnight-secondary/35 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -34,10 +36,27 @@ export function ResumeSection() {
             </div>
           </div>
           <figure className="resume-document">
-            <a href={PROFILE.resumePdfPath} target="_blank" rel="noreferrer" aria-label="Open original Mohammed Shazan resume PDF">
-              <img src={PROFILE.resumePreviewPath} alt="Preview of Mohammed Shazan’s original one-page résumé. Open the PDF for selectable text." width={884} height={1250} loading="lazy" decoding="async" />
-            </a>
-            <figcaption>Original résumé · PDF · 1 page</figcaption>
+            <div className="resume-flip-stage">
+              <div className={`resume-flip-inner ${flipped ? 'is-flipped' : ''}`}>
+                <div className="resume-flip-front" aria-hidden={flipped}>
+                  <img src={PROFILE.resumePreviewPath} alt="Preview of Mohammed Shazan’s original one-page résumé. Open the PDF for selectable text." width={884} height={1250} loading="lazy" decoding="async" />
+                </div>
+                <div className="resume-flip-back" aria-hidden={!flipped}>
+                  <span className="signature-handwriting">Mohammed Shazan</span>
+                  <h3>Software engineering</h3>
+                  <p>Java · Python · React · FastAPI</p>
+                  <div className="resume-back-line" />
+                  <p>Final-year B.E. CSE · KSIT</p>
+                  <p>9.27 CGPA (Semester 6)</p>
+                  <p>Full-stack development · AI/ML</p>
+                  <small>Recruiter summary · Not a second PDF page</small>
+                </div>
+              </div>
+            </div>
+            <figcaption>
+              <span>{flipped ? 'Recruiter summary' : 'Original résumé · PDF · 1 page'}</span>
+              <button type="button" className="resume-flip-button" aria-pressed={flipped} onClick={() => setFlipped(value => !value)}><RotateCcw size={16} /> {flipped ? 'Show résumé' : 'Flip résumé'}</button>
+            </figcaption>
           </figure>
         </div>
       </div>
