@@ -27,7 +27,7 @@ export const ASSISTANT_KNOWLEDGE: KnowledgeEntry[] = [
     question: 'What technologies does he work with?',
     keywords: ['tech', 'stack', 'technologies', 'languages', 'skills', 'tools', 'framework'],
     answer:
-      'His résumé lists Java, Python, C, TypeScript, HTML, DSA, DBMS, OS, Computer Networks, OOP, Machine Learning, Deep Learning, LSTM, scikit-learn, React, Node.js, FastAPI, MySQL, MongoDB, SQLite, SQL, Git, GitHub, Linux, Jupyter, VS Code and Streamlit. The portfolio also describes tools used in individual projects.',
+      'His resume lists Java, Python, C, TypeScript, HTML, DSA, DBMS, OS, Computer Networks, OOP, Machine Learning, Deep Learning, LSTM, scikit-learn, React, Node.js, FastAPI, MySQL, MongoDB, SQLite, SQL, Git, GitHub, Linux, Jupyter, VS Code and Streamlit. The portfolio also describes tools used in individual projects.',
   },
   {
     id: 'anesthai',
@@ -69,7 +69,7 @@ export const ASSISTANT_KNOWLEDGE: KnowledgeEntry[] = [
     question: 'Does he have internship experience?',
     keywords: ['internship', 'experience', 'sap', 'microsoft', 'techsaksham', 'work'],
     answer:
-      'The current résumé does not list an internship. His portfolio documents academic projects, certified coursework and hackathon participation. Contact him for updated internship details.',
+      'The current resume does not list an internship. His portfolio documents academic projects, certified coursework and hackathon participation. Contact him for updated internship details.',
   },
 ];
 

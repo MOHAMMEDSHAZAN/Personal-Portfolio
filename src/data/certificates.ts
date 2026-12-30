@@ -36,5 +36,5 @@ export const RESEARCH_ENTRY = {
   title: 'AnesthAI SafeDose: Anesthesia Dose Calculation and Safety Support System',
   venue: 'National Conference on Digital Technology & Engineering (NCDTE’26), RVITM, Bengaluru — 4 December 2026',
   status: 'Conference presentation',
-  summary: 'Authored and presented this academic research paper as listed in my résumé. No journal publication or DOI is claimed.',
+  summary: 'Authored and presented this academic research paper as listed in my resume. No journal publication or DOI is claimed.',
 };

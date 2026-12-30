@@ -1,71 +1,61 @@
-import { Briefcase, GraduationCap, Trophy } from 'lucide-react';
-import { TIMELINE_ENTRIES } from '../data/experience';
+import { useState } from 'react';
+import { ArrowDownRight, ArrowRight, BookOpen, Code2, Flag, GraduationCap, Trophy } from 'lucide-react';
+import { JOURNEY_MILESTONES } from '../data/experience';
 import { SectionHeader } from '../components/ui/SectionHeader';
-import { Badge } from '../components/ui/Badge';
 import { Reveal } from '../components/animations/Reveal';
 
+const MILESTONE_ICONS = [GraduationCap, Code2, Trophy, BookOpen, Flag];
+
 export function TimelineSection() {
-  const iconFor = (type: 'Education' | 'Internship' | 'Hackathon' | 'Achievement') => {
-    if (type === 'Education') return <GraduationCap className="h-4 w-4" />;
-    if (type === 'Internship') return <Briefcase className="h-4 w-4" />;
-    return <Trophy className="h-4 w-4" />;
-  };
+  const [selected, setSelected] = useState(3);
+  const milestone = JOURNEY_MILESTONES[selected];
+  const ActiveIcon = MILESTONE_ICONS[selected];
 
   return (
-    <section
-      id="experience"
-      className="relative border-t border-midnight-border bg-midnight-bg py-20 sm:py-28"
-    >
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    <section id="experience" className="journey-section relative border-t border-midnight-border bg-midnight-bg py-20 sm:py-28">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <SectionHeader
-            eyebrow="Journey"
-            title="Education & Achievements"
-            subtitle="Academic progress, research presentations, teamwork and professional development."
-          />
+          <SectionHeader eyebrow="From learning to building" title="My Journey" subtitle="The milestones that shaped my engineering journey. Select a chapter to explore the details." />
         </Reveal>
-
-        <div className="relative space-y-8 border-l border-midnight-border pl-6 sm:pl-10">
-          {TIMELINE_ENTRIES.map((entry, idx) => (
-            <Reveal key={entry.id} delay={idx * 0.06}>
-              <div className="relative">
-                <span
-                  aria-hidden="true"
-                  className="absolute -left-[35px] top-1.5 flex h-7 w-7 items-center justify-center rounded-full border border-accent-cyan/50 bg-midnight-card text-accent-cyan shadow-glow-cyan sm:-left-[55px] sm:h-8 sm:w-8"
-                >
-                  {iconFor(entry.type)}
-                </span>
-
-                <div className="glass-panel rounded-2xl p-6">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Badge variant="cyan">{entry.type}</Badge>
-                      {entry.badge && <Badge variant="success">{entry.badge}</Badge>}
-                    </div>
-                    <span className="font-mono text-xs text-text-secondary">{entry.period}</span>
-                  </div>
-
-                  <h3 className="mt-3 font-display text-xl font-bold text-text-primary">
-                    {entry.title}
-                  </h3>
-                  <p className="text-sm font-medium text-accent-cyan">{entry.organization}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-text-secondary">
-                    {entry.summary}
-                  </p>
-
-                  <ul className="mt-4 space-y-2 text-sm text-text-secondary">
-                    {entry.highlights.map((h) => (
-                      <li key={h} className="flex items-start gap-2">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-cyan" />
-                        <span>{h}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+        <Reveal>
+          <div className="journey-track" role="group" aria-label="Academic and professional milestones">
+            {JOURNEY_MILESTONES.map((entry, index) => {
+              const Icon = MILESTONE_ICONS[index];
+              return (
+                <button key={entry.id} type="button" className="journey-step" data-selected={selected === index} data-status={entry.status.toLowerCase()} aria-pressed={selected === index} aria-controls="journey-details" onClick={() => setSelected(index)}>
+                  <span className="journey-marker" aria-hidden="true"><Icon size={20} strokeWidth={1.8} /></span>
+                  <span className="journey-step-body">
+                    <span className="journey-period">{entry.period}</span>
+                    <span className="journey-step-title">{entry.title}</span>
+                    <span className="journey-step-caption">{entry.caption}</span>
+                    <span className="journey-step-status">{entry.status}</span>
+                  </span>
+                  <ArrowDownRight className="journey-step-arrow" size={17} aria-hidden="true" />
+                </button>
+              );
+            })}
+          </div>
+          <article id="journey-details" className="journey-detail" aria-live="polite" aria-atomic="true">
+            <div className="journey-detail-content" key={milestone.id}>
+              <div className="journey-detail-meta"><ActiveIcon size={18} aria-hidden="true" /> {milestone.period} <span className="journey-detail-status">{milestone.status}</span></div>
+              <h3>{milestone.detailTitle}</h3>
+              <p>{milestone.description}</p>
+              <ul>{milestone.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul>
+            </div>
+            {milestone.evidence ? (
+              <a className="journey-evidence" href={milestone.evidence.href}>
+                <img src={milestone.evidence.src} alt={milestone.evidence.alt} loading="lazy" decoding="async" />
+                <span>{milestone.evidence.caption}<ArrowRight size={17} aria-hidden="true" /></span>
+              </a>
+            ) : (
+              <div className="journey-year-art" aria-hidden="true">
+                <ActiveIcon size={36} strokeWidth={1.4} />
+                <span>{milestone.period}</span>
+                <small>{milestone.caption}</small>
               </div>
-            </Reveal>
-          ))}
-        </div>
+            )}
+          </article>
+        </Reveal>
       </div>
     </section>
   );

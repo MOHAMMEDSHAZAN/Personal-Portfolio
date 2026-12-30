@@ -560,7 +560,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     filters: ['Full-Stack', 'Artificial Intelligence', 'Machine Learning', 'FinTech'],
     featured: true,
     visibility: 'Public',
-    status: 'Public forecasting code · Dashboard described in résumé',
+    status: 'Public forecasting code · Dashboard described in resume',
     disclaimer:
       'Experimental model outputs are strictly for educational analytics and do NOT constitute financial advice or guaranteed investment performance.',
     githubUrl: 'https://github.com/MOHAMMEDSHAZAN/TradeSphere',
@@ -575,7 +575,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       'Compare Linear Regression and LSTM forecasting experiments on historical series.',
     ],
     contributions: [
-      'Developed Python forecasting scripts; the React dashboard is described in the résumé and repository README, but its frontend code was not available in the public repository.',
+      'Developed Python forecasting scripts; the React dashboard is described in the resume and repository README, but its frontend code was not available in the public repository.',
     ],
     keyFeatures: [
       'Historical market data visualization',
@@ -600,7 +600,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     architecture: [
       {
         label: 'Frontend',
-        items: ['React dashboard (résumé-described)', 'Trend charts', 'Portfolio tracker (résumé-described)'],
+        items: ['React dashboard (resume-described)', 'Trend charts', 'Portfolio tracker (resume-described)'],
         accent: '#22C55E',
       },
       {

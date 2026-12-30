@@ -69,10 +69,22 @@ describe('Portfolio App', () => {
     expect(resume.getByRole('link', { name: 'View PDF' })).toHaveAttribute('href', '/resume/Mohammed_Shazan_Resume.pdf');
     expect(resume.getByRole('link', { name: 'Download Resume' })).toHaveAttribute('download', 'Mohammed_Shazan_Resume.pdf');
     expect(resume.getByRole('img', { name: /Preview of Mohammed Shazan/i })).toHaveAttribute('src', '/resume/resume-preview.webp');
-    await user.click(resume.getByRole('button', { name: 'Flip résumé' }));
-    expect(resume.getByRole('button', { name: 'Show résumé' })).toHaveAttribute('aria-pressed', 'true');
-    await user.click(resume.getByRole('button', { name: 'Show résumé' }));
+    await user.click(resume.getByRole('button', { name: 'Flip Resume' }));
+    expect(resume.getByRole('button', { name: 'Show Resume' })).toHaveAttribute('aria-pressed', 'true');
+    await user.click(resume.getByRole('button', { name: 'Show Resume' }));
     expect(resume.getByRole('img', { name: /Preview of Mohammed Shazan/i })).toBeInTheDocument();
+  });
+
+  it('shows the chronological journey and genuine milestone evidence', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const journey = within(document.getElementById('experience')!);
+    expect(journey.getByRole('heading', { name: 'My Journey' })).toBeInTheDocument();
+    expect(journey.getByText('Seventh semester completed · final year of B.E.')).toBeInTheDocument();
+    await user.click(journey.getByRole('button', { name: /Learning by building/ }));
+    expect(journey.getByRole('img', { name: 'Original NPTEL Big Data Computing certificate' })).toHaveAttribute('src', '/certificates/nptel-big-data.webp');
+    await user.click(journey.getByRole('button', { name: /The next chapter/ }));
+    expect(journey.getByText('Expected B.E. graduation · 2027')).toBeInTheDocument();
   });
 
   it('switches skill categories in the interactive carousel', async () => {

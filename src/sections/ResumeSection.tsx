@@ -10,7 +10,7 @@ export function ResumeSection() {
     <section id="resume" className="relative border-t border-midnight-border bg-midnight-secondary/35 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <SectionHeader eyebrow="Recruiter Summary" title="My Resume" subtitle="View or download my actual one-page résumé for software engineering, full-stack development and AI/ML opportunities." />
+          <SectionHeader eyebrow="Recruiter Summary" title="My Resume" subtitle="View or download my actual one-page resume for software engineering, full-stack development and AI/ML opportunities." />
         </Reveal>
         <div className="resume-exhibition glass-panel rounded-2xl">
           <div className="resume-copy">
@@ -39,7 +39,7 @@ export function ResumeSection() {
             <div className="resume-flip-stage">
               <div className={`resume-flip-inner ${flipped ? 'is-flipped' : ''}`}>
                 <div className="resume-flip-front" aria-hidden={flipped}>
-                  <img src={PROFILE.resumePreviewPath} alt="Preview of Mohammed Shazan’s original one-page résumé. Open the PDF for selectable text." width={884} height={1250} loading="lazy" decoding="async" />
+                  <img src={PROFILE.resumePreviewPath} alt="Preview of Mohammed Shazan’s original one-page resume. Open the PDF for selectable text." width={884} height={1250} loading="lazy" decoding="async" />
                 </div>
                 <div className="resume-flip-back" aria-hidden={!flipped}>
                   <span className="signature-handwriting">Mohammed Shazan</span>
@@ -54,8 +54,8 @@ export function ResumeSection() {
               </div>
             </div>
             <figcaption>
-              <span>{flipped ? 'Recruiter summary' : 'Original résumé · PDF · 1 page'}</span>
-              <button type="button" className="resume-flip-button" aria-pressed={flipped} onClick={() => setFlipped(value => !value)}><RotateCcw size={16} /> {flipped ? 'Show résumé' : 'Flip résumé'}</button>
+              <span>{flipped ? 'Recruiter summary' : 'Original Resume · PDF · 1 page'}</span>
+              <button type="button" className="resume-flip-button" aria-pressed={flipped} onClick={() => setFlipped(value => !value)}><RotateCcw size={16} /> {flipped ? 'Show Resume' : 'Flip Resume'}</button>
             </figcaption>
           </figure>
         </div>
