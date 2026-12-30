@@ -235,10 +235,23 @@ html.light .text-gradient-brand {
 .signature-section-title {font-family:'Barlow Condensed','Arial Narrow','Space Grotesk',sans-serif;font-size:clamp(48px,6.1vw,86px);font-weight:800;line-height:.96;letter-spacing:-.012em;color:var(--text-primary);text-wrap:balance;}
 .signature-section-title span {color:hsl(calc(var(--theme-hue) - 0.1deg) calc(100.0% * var(--theme-chroma)) 62.7%);}
 .signature-bio {padding:0 12px 0 0;line-height:1.85;}
-.signature-about-photo {position:relative;height:310px;overflow:hidden;border-radius:22px;border:1px solid hsl(calc(var(--theme-hue) - 0.1deg) calc(100.0% * var(--theme-chroma)) 62.4% / .35);background:hsl(calc(var(--theme-hue) + 0.1deg) calc(50.0% * var(--theme-chroma)) 12.5%);box-shadow:0 12px 38px hsl(calc(var(--theme-hue) + 0.2deg) calc(83.7% * var(--theme-chroma)) 38.4% / .17);}
-.signature-about-photo img {width:100%;height:100%;object-fit:cover;object-position:center 30%;}
-.signature-about-photo>div {position:absolute;bottom:0;left:0;right:0;padding:55px 18px 18px;background:linear-gradient(transparent,hsl(calc(var(--theme-hue) + 0.2deg) calc(66.7% * var(--theme-chroma)) 5.9% / 0.91));color:#fff;}
+/* Keep the original 3:4 portrait fully visible. Caption sits below the image
+   instead of covering the subject; the card scales naturally on small screens. */
+.signature-about-photo {
+  margin-inline:auto;width:100%;max-width:480px;overflow:hidden;border-radius:22px;
+  border:1px solid var(--border-glow);background:var(--bg-card);
+  box-shadow:0 12px 38px var(--theme-depth);
+}
+.signature-about-photo img {
+  display:block;width:100%;height:auto;aspect-ratio:3/4;
+  object-fit:contain;object-position:center;
+}
+.signature-about-photo figcaption {
+  padding:16px 18px;border-top:1px solid var(--border-subtle);background:var(--bg-card);
+  color:var(--text-primary);
+}
 .signature-about-photo strong,.signature-about-photo small {display:block;}
+.signature-about-photo small {color:var(--text-secondary);font-size:12px;margin-top:4px;}
 .signature-about-photo small {color:hsl(calc(var(--theme-hue) - 0.2deg) calc(56.4% * var(--theme-chroma)) 78.4%);font-size:12px;margin-top:4px;}
 .signature-skill-panel {border:1px solid var(--border-subtle);background:radial-gradient(ellipse at 50% 18%,hsl(calc(var(--theme-hue) + 0.1deg) calc(70.7% * var(--theme-chroma)) 38.8% / 0.184),transparent 56%),var(--bg-secondary);}
 .signature-skill-stage {position:relative;display:flex;align-items:center;justify-content:center;perspective:1300px;min-height:310px;margin-bottom:10px;overflow:hidden;padding:14px 0 26px;}
