@@ -63,7 +63,7 @@ export function HeroSection() {
           </h1>
           <p className="signature-role" aria-live="polite">{PROFILE.rotatingRoles[roleIndex]} <span aria-hidden="true">/</span> Building intelligent systems</p>
           <p className="signature-hero-description">
-            Final-year Computer Science &amp; Engineering student (7th semester completed), building reliable software, full-stack applications, and practical AI/ML solutions using Java, Python, React and FastAPI.
+            Final-year B.E. <strong>Computer Science and Engineering</strong> student (7th semester completed), building reliable software, full-stack applications, and practical AI/ML solutions using Java, Python, React and FastAPI.
           </p>
           <div className="signature-actions">
             <button type="button" className="signature-primary" onClick={() => scrollTo('projects')}>Explore My Projects <ArrowUpRight size={18} /></button>

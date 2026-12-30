@@ -47,7 +47,7 @@ export function AboutSection() {
           <Reveal delay={0.1} className="space-y-5 lg:col-span-5">
             <figure className="signature-about-photo">
               <img src={PROFILE.portraitPath} alt="Mohammed Shazan, Computer Science and Engineering student" width={1086} height={1448} loading="lazy" decoding="async" />
-              <figcaption><strong>Mohammed Shazan</strong><small>KSIT · Computer Science &amp; Engineering</small></figcaption>
+              <figcaption><strong>Mohammed Shazan</strong><small>KSIT · Computer Science and Engineering</small></figcaption>
             </figure>
             {/* Academic summary card */}
             <div className="glass-panel rounded-2xl p-6">

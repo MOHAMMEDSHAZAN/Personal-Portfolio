@@ -18,7 +18,7 @@ export function ResumeSection() {
             <h3>{PROFILE.name}</h3>
             <p className="resume-qualification">{PROFILE.education.degree}</p>
             <p className="resume-education">{PROFILE.education.college} · {PROFILE.education.cgpa} CGPA (Semester 6) · Expected 2027</p>
-            <p className="resume-summary">Final-year Computer Science & Engineering student with a strong foundation in Java, Python, data structures, algorithms and software development. Built full-stack applications with React and FastAPI, and applied machine learning to healthcare and financial analytics.</p>
+            <p className="resume-summary">Final-year Computer Science and Engineering student with a strong foundation in Java, Python, data structures, algorithms and software development. Built full-stack applications with React and FastAPI, and applied machine learning to healthcare and financial analytics.</p>
             <div className="resume-actions">
               <a href={PROFILE.resumePdfPath} target="_blank" rel="noreferrer" className="signature-primary"><FileText size={17} /> View PDF <ArrowUpRight size={15} /></a>
               <a href={PROFILE.resumePdfPath} download="Mohammed_Shazan_Resume.pdf" className="signature-secondary"><Download size={17} /> Download Resume</a>
@@ -26,7 +26,7 @@ export function ResumeSection() {
             <div className="resume-summary-grid">
               <div><h4>Core skills</h4><p>Java, Python, C, TypeScript, React, FastAPI, SQL, Machine Learning, Git, DSA</p></div>
               <div><h4>Selected projects</h4><p>AnesthAI SafeDose, TradeSphere, FinTech Payment Analytics</p></div>
-              <div><h4>Education</h4><p>B.E. CSE · K. S. Institute of Technology · 9.27 CGPA</p></div>
+              <div><h4>Education</h4><p>B.E. Computer Science and Engineering · K. S. Institute of Technology · 9.27 CGPA</p></div>
               <div><h4>Research &amp; achievements</h4><p>NCDTE’26 research paper presentation, TechFusion 2.0 team leadership and professional development.</p></div>
             </div>
             <div className="resume-socials">
@@ -46,7 +46,7 @@ export function ResumeSection() {
                   <h3>Software engineering</h3>
                   <p>Java · Python · React · FastAPI</p>
                   <div className="resume-back-line" />
-                  <p>Final-year B.E. CSE · KSIT</p>
+                  <p>B.E. Computer Science and Engineering · KSIT</p>
                   <p>9.27 CGPA (Semester 6)</p>
                   <p>Full-stack development · AI/ML</p>
                   <small>Recruiter summary · Not a second PDF page</small>
