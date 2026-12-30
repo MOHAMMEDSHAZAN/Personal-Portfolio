@@ -28,9 +28,9 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        display: ['"Times New Roman"', 'Times', '"Liberation Serif"', 'serif'],
+        sans: ['"Times New Roman"', 'Times', '"Liberation Serif"', 'serif'],
+        mono: ['"Times New Roman"', 'Times', '"Liberation Serif"', 'serif'],
       },
       backgroundImage: {
         'midnight-radial':

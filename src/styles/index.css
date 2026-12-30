@@ -604,3 +604,101 @@ main#main-content>section[id]{scroll-margin-top:72px;}
 .project-gallery-section{padding-block:clamp(48px,5.5vw,80px);}
 .project-gallery-section .signature-section-header{margin-bottom:26px;}
 @media(max-width:700px){.project-gallery-section .signature-section-header{margin-bottom:22px;}.project-gallery-section .signature-section-header>p{font-size:14px;line-height:1.5;}.project-gallery-toolbar{gap:9px;margin-bottom:18px;}}
+
+/* Uniform classic editorial typography. The greeting keeps an italic character. */
+:root{--portfolio-font:"Times New Roman",Times,"Liberation Serif",serif;--accent-on-light:100 46 158;}
+html,body,#root,#root *,#root *::before,#root *::after{font-family:var(--portfolio-font)!important;}
+.signature-handwriting{font-style:italic;font-weight:400;letter-spacing:-.035em;transform:rotate(-2deg);}
+.signature-name{font-weight:700;line-height:.9;font-size:clamp(44px,6.65vw,100px);letter-spacing:-.045em;}
+.signature-navbar-brand{font-size:clamp(15px,1.55vw,23px);letter-spacing:.02em;font-weight:700;}
+.signature-section-title{line-height:.99;font-weight:700;font-size:clamp(42px,5.6vw,76px);letter-spacing:-.04em;}
+.signature-hero .signature-role{font-size:clamp(16px,1.55vw,23px);}
+.signature-hero-description{font-size:clamp(15px,1.15vw,18px);}
+.violet-opening-title{font-size:clamp(38px,14.2vw,206px);font-weight:700;line-height:.9;letter-spacing:-.035em;}
+.cinematic-scene-title{font-size:clamp(40px,10vw,140px);font-weight:700;letter-spacing:-.045em;white-space:normal;}
+.cinematic-nameplate h1{font-size:clamp(34px,6.7vw,100px);font-weight:700;letter-spacing:-.035em;line-height:.94;white-space:normal;}
+.cinematic-nameplate{width:min(95%,1040px);}
+.signature-skill-details h3{font-size:clamp(29px,4vw,48px);line-height:1.06;}
+.project-gallery-major .project-card-copy h3{font-size:clamp(36px,4.5vw,62px);line-height:.98;letter-spacing:-.045em;font-weight:700;}
+.project-card-copy h3{font-size:clamp(20px,2vw,26px);letter-spacing:-.02em;}
+.project-card-labels,.project-card-stack,.project-card-status,.project-card-actions{font-size:12px;}
+.project-card-description{font-size:14px;}
+.project-card-status,.project-card-stack span{font-size:12px;}
+.project-case-link,.project-secondary-link{font-size:13px;}
+.project-visibility,.project-card-disclaimer,.project-major-label{font-size:11px;}
+.project-major-features{font-size:14px;}
+.theme-swatch{font-size:13px;}
+.theme-family-filter button{font-size:12px;}
+.theme-search input{font-size:14px;}
+.theme-panel-heading h2{font-size:19px;}
+.theme-panel-heading p{font-size:13px;}
+
+/* A pale exhibition canvas with themed dark cards; distinct from the hero. */
+.project-gallery-section,html.light .project-gallery-section{
+  --text-primary:hsl(var(--theme-hue) calc(18% * var(--theme-chroma)) 11%);
+  --text-secondary:hsl(var(--theme-hue) calc(14% * var(--theme-chroma)) 34%);
+  --bg-card:hsl(var(--theme-hue) calc(25% * var(--theme-chroma)) 98%);
+  --bg-secondary:hsl(var(--theme-hue) calc(20% * var(--theme-chroma)) 94%);
+  --border-subtle:hsl(var(--theme-hue) calc(22% * var(--theme-chroma)) 22% / .15);
+  --border-glow:hsl(var(--theme-hue) calc(50% * var(--theme-chroma)) 40% / .42);
+  --accent-secondary:var(--accent-on-light);
+  background:radial-gradient(ellipse at 96% 0%,hsl(var(--theme-hue) calc(35% * var(--theme-chroma)) 86% / .64),transparent 50%),hsl(var(--theme-hue) calc(20% * var(--theme-chroma)) 95%);
+  color:var(--text-primary);
+}
+.project-gallery-section .signature-section-title,.project-gallery-section .project-gallery-group-heading h3{color:var(--text-primary);}
+.project-gallery-section .signature-section-title span{color:rgb(var(--accent-on-light));}
+.project-gallery-section .project-gallery-card{box-shadow:0 16px 35px -21px #201a35a0;}
+.project-gallery-section .project-gallery-card:hover{box-shadow:0 18px 38px -18px hsl(var(--theme-hue) calc(52% * var(--theme-chroma)) 37% / .46);}
+.project-gallery-section .project-gallery-filter button[aria-pressed=true]{color:#fff;}
+.project-gallery-major .project-card-description{font-size:16px;line-height:1.45;}
+.project-gallery-major .project-card-actions{margin-top:16px;}
+.project-gallery-major .project-case-link{background:var(--theme-button-start);border:1px solid #ffffff26;color:#fff;padding:8px 12px;border-radius:7px;box-shadow:0 5px 14px #0003;}
+.project-preview-device,.project-gallery-major:hover .project-preview-device{transform:none;}
+.anesthai-screenshot-gallery{margin:0;min-width:0;}
+.anesthai-screen-controls{display:flex;gap:7px;margin-bottom:9px;flex-wrap:wrap;}
+.anesthai-screen-controls button{display:flex;align-items:center;justify-content:center;gap:7px;background:#ffffff0b;color:#e8e7f4;border:1px solid #ffffff26;border-radius:7px;padding:8px 12px;font-size:14px;font-weight:600;}
+.anesthai-screen-controls button[aria-pressed=true]{background:var(--theme-button-start);border-color:#ffffff30;color:#fff;}
+.project-preview-topbar strong{display:flex;align-items:center;gap:4px;font-size:11px;}
+.anesthai-preview-caption{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;line-height:1.4;color:#e0dfed;margin-top:10px;}
+.anesthai-preview-caption a{display:inline-flex;align-items:center;gap:4px;color:var(--tile-accent,#e7e0ff);text-decoration:underline;}
+.anesthai-screenshot-detail{margin-bottom:48px;padding:16px;border:1px solid var(--border-subtle);border-radius:16px;background:var(--bg-card);}
+.anesthai-screenshot-detail .anesthai-screen-controls button{color:var(--text-primary);background:var(--bg-elevated);border-color:var(--border-subtle);}
+.anesthai-screenshot-detail .anesthai-screen-controls button[aria-pressed=true]{background:var(--theme-button-start);color:white;}
+.anesthai-screenshot-detail .anesthai-preview-caption,.anesthai-screenshot-detail .anesthai-preview-caption a{color:var(--text-secondary);}
+
+/* Original résumé, accessible preview, and PDF actions. */
+.resume-exhibition{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.85fr);gap:clamp(20px,4vw,50px);padding:clamp(20px,4vw,44px);align-items:start;}
+.resume-copy{min-width:0;}
+.resume-heading-icon{display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--border-glow);background:rgb(var(--accent-primary) / .15);color:rgb(var(--accent-secondary));border-radius:12px;margin-bottom:16px;}
+.resume-copy h3{font-size:clamp(32px,4.2vw,54px);line-height:1;letter-spacing:-.04em;color:var(--text-primary);font-weight:700;}
+.resume-qualification{color:rgb(var(--accent-secondary));font-size:19px;line-height:1.25;margin-top:10px;}
+.resume-education{font-size:15px;line-height:1.5;color:var(--text-secondary);margin-top:8px;}
+.resume-summary{font-size:17px;line-height:1.55;color:var(--text-secondary);margin-top:20px;}
+.resume-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:23px;}
+.resume-actions a{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:8px;font-size:15px;padding:12px 14px;}
+.resume-actions .signature-primary{background:var(--theme-button-start);color:white;border:1px solid var(--theme-button-end);}
+.resume-actions .signature-secondary{background:var(--bg-card);color:var(--text-primary);border:1px solid var(--border-subtle);}
+.resume-actions .signature-secondary:hover{border-color:var(--border-glow);}
+.resume-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px;}
+.resume-summary-grid>div{padding:15px;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:10px;}
+.resume-summary-grid h4{font-size:16px;line-height:1.2;font-weight:700;color:var(--text-primary);}
+.resume-summary-grid p{margin-top:7px;line-height:1.45;font-size:14px;color:var(--text-secondary);overflow-wrap:anywhere;}
+.resume-socials{display:flex;gap:12px 20px;flex-wrap:wrap;margin-top:24px;color:var(--text-secondary);}
+.resume-socials a{display:flex;align-items:center;gap:5px;font-size:15px;}
+.resume-socials a:hover{color:rgb(var(--accent-secondary));}
+.resume-document{margin:0;min-width:0;position:relative;}
+.resume-document>a{display:block;background:white;overflow:hidden;border-radius:9px;border:1px solid var(--border-glow);box-shadow:0 15px 38px #0004;transition:transform .2s;}
+.resume-document>a:hover{transform:translateY(-4px);}
+.resume-document img{width:100%;height:auto;display:block;}
+.resume-document figcaption{margin-top:10px;color:var(--text-secondary);text-align:center;font-size:13px;}
+@media(max-width:850px){.signature-name{font-size:clamp(44px,8.8vw,83px);}.cinematic-nameplate h1{font-size:clamp(32px,7.1vw,66px);}}
+@media(max-width:700px){
+ .signature-name{font-size:clamp(38px,11.1vw,72px);line-height:.93;}.signature-navbar-brand{font-size:clamp(13px,3.45vw,18px);}
+ .signature-section-title{font-size:clamp(37px,9.5vw,53px);}
+ .violet-opening-title{font-size:clamp(35px,14vw,85px);}.cinematic-nameplate h1{font-size:clamp(28px,8vw,45px);}.cinematic-scene-title{font-size:clamp(35px,10vw,60px);}
+ .resume-exhibition{grid-template-columns:minmax(0,1fr);}.resume-summary-grid{gap:8px;}.resume-summary-grid>div{padding:11px;}.resume-actions a{font-size:14px;padding:10px;}
+ .anesthai-screen-controls button{font-size:13px;}.project-gallery-major .project-card-copy h3{font-size:clamp(33px,9vw,48px);}
+ .project-card-copy h3{font-size:23px;}.project-card-description{font-size:13px;}
+}
+@media(max-width:370px){.resume-summary-grid{grid-template-columns:1fr;}.signature-navbar-brand{letter-spacing:0;}.signature-name{font-size:clamp(34px,10.8vw,42px);}.theme-swatch{font-size:12px;}}
+@media(prefers-reduced-motion:reduce){.resume-document>a:hover{transform:none;}}

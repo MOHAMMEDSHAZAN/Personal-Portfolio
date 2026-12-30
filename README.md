@@ -92,7 +92,7 @@ npm run preview     # Preview production bundle locally
 - **Projects & Case Studies**: `src/data/projects.ts`
 - **Education / Internship / Hackathons**: `src/data/experience.ts`
 - **Certificates & Research**: `src/data/certificates.ts` (add images/PDFs into `public/certificates/`)
-- **Resume PDF**: Place your approved ATS resume at `public/resume/Mohammed_Shazan_Resume.pdf`
+- **Resume PDF**: The supplied original resume is available at `public/resume/Mohammed_Shazan_Resume.pdf` with a one-page preview in the website.
 
 ## Deployment
 
@@ -110,4 +110,8 @@ Choose **Themes** in the navigation to select 36 curated palettes or any custom 
 
 ### Project exhibition
 
-The portfolio highlights AnesthAI SafeDose with an actual application dashboard screenshot from its public repository report (synthetic demonstration data). All other projects use original domain-specific graphic emblems rather than pretending to display actual screenshots. Search, category filters, gallery/list views, direct case study routes and public repository/demo links are retained. The theme selector offers searchable palettes grouped by color family and a custom color picker.
+The portfolio highlights AnesthAI SafeDose with actual landing-page and application-dashboard screenshots from its public repository QA/report (synthetic demonstration data). All other projects use original domain-specific graphic emblems rather than pretending to display actual screenshots. Search, category filters, gallery/list views, direct case study routes and public repository/demo links are retained. The theme selector offers searchable palettes grouped by color family and a custom color picker.
+
+### Final typography and résumé
+
+All portfolio text uses the system Times New Roman family, with Times/Liberation Serif/serif fallbacks on devices without it. The original PDF and application screenshots retain their own typography. The résumé PDF is the supplied original file, downloadable directly with an accessible image preview. The project gallery uses a theme-tinted pale exhibition canvas, dark illustrated cards, and an interactive AnesthAI home/dashboard selector.

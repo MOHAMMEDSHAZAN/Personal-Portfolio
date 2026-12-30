@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import type { ProjectItem } from '../../data/projects';
+import { AnesthAIScreenshots } from './AnesthAIScreenshots';
 
 const ICONS: Record<string, LucideIcon> = {
   'anesthai-safedose': HeartPulse, 'opssentinel-ai': Activity, 'codeimpact-ai': Network,
@@ -63,15 +64,7 @@ export function ProjectCard({ project, spotlight = false }: { project: ProjectIt
         {project.disclaimer && <p className="project-card-disclaimer"><AlertTriangle size={13}/><span>{project.disclaimer}</span></p>}
         <ProjectLinks project={project} />
       </div>
-      {spotlight ? (
-        <div className="project-major-preview">
-          <div className="project-preview-device">
-            <div className="project-preview-topbar"><span/><span/><span/><strong>AnesthAI SafeDose</strong></div>
-            <img src="/projects/anesthai-dashboard.webp" alt="Actual AnesthAI SafeDose perioperative command center demonstration with synthetic data" width={1400} height={788} loading="lazy" decoding="async" />
-          </div>
-          <p className="project-preview-caption">Application screenshot · Synthetic demonstration data</p>
-        </div>
-      ) : <ProjectArtwork project={project} />}
+      {spotlight ? <AnesthAIScreenshots /> : <ProjectArtwork project={project} />}
     </article>
   );
 }

@@ -99,6 +99,7 @@ export function themeVariables(id: PaletteId, customColor: string, mode: 'dark' 
     '--theme-chroma': String(chroma),
     '--accent-primary': primary,
     '--accent-secondary': secondary,
+    '--accent-on-light': hslToRgb(hue, .82 * chroma, .31),
     '--accent-tertiary': tertiary,
     '--theme-swatch': color,
     '--theme-button-start': `hsl(${hue}deg ${75 * chroma}% ${primaryLightness * 100}%)`,

@@ -41,7 +41,10 @@ describe('Portfolio App', () => {
     const user = userEvent.setup();
     render(<App />);
     const projects = within(document.getElementById('projects')!);
-    expect(projects.getByRole('img', { name: /Actual AnesthAI SafeDose/i })).toHaveAttribute('src', '/projects/anesthai-dashboard.webp');
+    expect(projects.getByRole('img', { name: /Actual AnesthAI SafeDose home page/i })).toHaveAttribute('src', '/projects/anesthai-landing.webp');
+    await user.click(projects.getByRole('button', { name: 'Dashboard' }));
+    expect(projects.getByRole('img', { name: /Actual AnesthAI SafeDose perioperative/i })).toHaveAttribute('src', '/projects/anesthai-dashboard.webp');
+    expect(projects.getByRole('button', { name: 'Dashboard' })).toHaveAttribute('aria-pressed', 'true');
     expect(projects.getByRole('status')).toHaveTextContent('19 of 19 projects');
     await user.click(projects.getByRole('button', { name: 'List' }));
     expect(projects.getByRole('button', { name: 'List' })).toHaveAttribute('aria-pressed', 'true');
@@ -53,6 +56,14 @@ describe('Portfolio App', () => {
     expect(projects.getByRole('status')).toHaveTextContent('19 of 19 projects');
     expect(projects.getByRole('link', { name: 'View case study: CodeImpact AI' })).toHaveAttribute('href', '/projects/codeimpact-ai');
     expect(projects.queryByRole('link', { name: 'CodeImpact AI GitHub repository' })).not.toBeInTheDocument();
+  });
+
+  it('provides the exact supplied resume PDF for viewing and download', () => {
+    render(<App />);
+    const resume = within(document.getElementById('resume')!);
+    expect(resume.getByRole('link', { name: 'View PDF' })).toHaveAttribute('href', '/resume/Mohammed_Shazan_Resume.pdf');
+    expect(resume.getByRole('link', { name: 'Download Resume' })).toHaveAttribute('download', 'Mohammed_Shazan_Resume.pdf');
+    expect(resume.getByRole('img', { name: /Preview of Mohammed Shazan/i })).toHaveAttribute('src', '/resume/resume-preview.webp');
   });
 
   it('switches skill categories in the interactive carousel', async () => {

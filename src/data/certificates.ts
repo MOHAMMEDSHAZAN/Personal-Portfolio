@@ -143,9 +143,8 @@ export const CERTIFICATES: CertificateItem[] = [
 ];
 
 export const RESEARCH_ENTRY = {
-  title: 'AnesthAI SafeDose — Academic Research Paper (RVIT)',
-  venue: 'Associated with RVIT (verify exact venue, title, author list & DOI)',
-  status: 'Pending publication verification',
-  summary:
-    'This section is reserved for the verified AnesthAI SafeDose research manuscript associated with RVIT. Exact paper title, author list, publication venue, date, DOI, and acceptance status should be added once confirmed against the official acceptance letter or proceedings.',
+  title: 'AnesthAI SafeDose: Anesthesia Dose Calculation and Safety Support System',
+  venue: 'National Conference on Digital Technology & Engineering (NCDTE’26), RVITM, Bengaluru — 4 December 2026',
+  status: 'Conference presentation (per résumé)',
+  summary: 'Authored and presented this academic research paper, as documented in my supplied résumé. Publication, DOI and proceedings details have not been independently verified.',
 };

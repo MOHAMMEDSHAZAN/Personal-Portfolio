@@ -29,6 +29,7 @@ export const PROFILE = {
   portraitPath: '/images/shazan-portrait.jpg',
   cutoutPath: '/images/shazan-cutout.webp',
   resumePdfPath: '/resume/Mohammed_Shazan_Resume.pdf',
+  resumePreviewPath: '/resume/resume-preview.webp',
   availability: 'Open to 2027 Graduate Roles & Internships',
   targetRoles: [
     'Software Development Engineer / SDE-1',

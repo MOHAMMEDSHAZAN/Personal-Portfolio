@@ -1,172 +1,45 @@
-import { FileText, Printer, Mail, Github, Linkedin } from 'lucide-react';
+import { ArrowUpRight, Download, FileText, Github, Linkedin, Mail } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { SectionHeader } from '../components/ui/SectionHeader';
 import { Reveal } from '../components/animations/Reveal';
 
 export function ResumeSection() {
   return (
-    <section
-      id="resume"
-      className="relative border-t border-midnight-border bg-midnight-secondary/35 py-20 sm:py-28"
-    >
+    <section id="resume" className="relative border-t border-midnight-border bg-midnight-secondary/35 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <SectionHeader
-            eyebrow="Recruiter Summary"
-            title="Resume & Quick Overview"
-            subtitle="A concise overview of my education, technical experience and selected engineering projects."
-          />
+          <SectionHeader eyebrow="Recruiter Summary" title="My Resume" subtitle="View or download my actual one-page résumé for software engineering, full-stack development and AI/ML opportunities." />
         </Reveal>
-
-        <Reveal delay={0.08}>
-          <div className="glass-panel rounded-2xl p-6 sm:p-10">
-            {/* Header actions */}
-            <div className="flex flex-col justify-between gap-4 border-b border-midnight-border pb-6 sm:flex-row sm:items-center">
-              <div>
-                <h3 className="font-display text-2xl font-bold text-text-primary">
-                  {PROFILE.name}
-                </h3>
-                <p className="text-sm text-accent-cyan">{PROFILE.education.degree}</p>
-                <p className="mt-1 text-xs text-text-secondary">
-                  {PROFILE.education.college} &middot; {PROFILE.education.cgpa} CGPA (through Sem 6)
-                  &middot; Class of {PROFILE.education.graduationYear}
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => window.print()}
-                  className="inline-flex items-center gap-2 rounded-lg border border-midnight-border bg-midnight-card px-4 py-2 text-xs font-semibold text-text-primary transition hover:border-accent-cyan/50 hover:text-accent-cyan"
-                >
-                  <Printer className="h-3.5 w-3.5" />
-                  Print Summary
-                </button>
-                <a
-                  href={`mailto:${PROFILE.email}?subject=${encodeURIComponent('Request for Latest Resume — Mohammed Shazan')}`}
-                  className="inline-flex items-center gap-2 rounded-lg bg-accent-blue px-4 py-2 text-xs font-semibold text-white transition hover:bg-accent-blue/80"
-                >
-                  <FileText className="h-3.5 w-3.5" />
-                  Request PDF Copy
-                </a>
-              </div>
+        <div className="resume-exhibition glass-panel rounded-2xl">
+          <div className="resume-copy">
+            <div className="resume-heading-icon"><FileText size={25} /></div>
+            <h3>{PROFILE.name}</h3>
+            <p className="resume-qualification">{PROFILE.education.degree}</p>
+            <p className="resume-education">{PROFILE.education.college} · {PROFILE.education.cgpa} CGPA (Semester 6) · Expected 2027</p>
+            <p className="resume-summary">Final-year Computer Science & Engineering student with a strong foundation in Java, Python, data structures, algorithms and software development. Built full-stack applications with React and FastAPI, and applied machine learning to healthcare and financial analytics.</p>
+            <div className="resume-actions">
+              <a href={PROFILE.resumePdfPath} target="_blank" rel="noreferrer" className="signature-primary"><FileText size={17} /> View PDF <ArrowUpRight size={15} /></a>
+              <a href={PROFILE.resumePdfPath} download="Mohammed_Shazan_Resume.pdf" className="signature-secondary"><Download size={17} /> Download Resume</a>
             </div>
-
-            {/* Structured resume columns */}
-            <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
-              <div className="min-w-0 space-y-6 break-words">
-                <div>
-                  <h4 className="font-mono text-xs uppercase tracking-wider text-accent-cyan">
-                    Core Technical Skills
-                  </h4>
-                  <ul className="mt-3 space-y-2 text-sm text-text-secondary">
-                    <li>
-                      <strong className="text-text-primary">Languages:</strong> Java, Python,
-                      TypeScript, SQL
-                    </li>
-                    <li>
-                      <strong className="text-text-primary">Frontend:</strong> React, HTML5, CSS3,
-                      Tailwind CSS, Vite
-                    </li>
-                    <li>
-                      <strong className="text-text-primary">Backend:</strong> FastAPI, SQLAlchemy,
-                      Pydantic, JWT, Spring Boot
-                    </li>
-                    <li>
-                      <strong className="text-text-primary">AI / ML:</strong> scikit-learn, XGBoost,
-                      NumPy, Pandas, Explainable AI
-                    </li>
-                    <li>
-                      <strong className="text-text-primary">Databases &amp; Tools:</strong> MySQL,
-                      PostgreSQL, SQLite, Git, GitHub Actions, Docker, Vitest, Playwright
-                    </li>
-                  </ul>
-                </div>
-
-                <div>
-                  <h4 className="font-mono text-xs uppercase tracking-wider text-accent-cyan">
-                    Internship &amp; Activities
-                  </h4>
-                  <ul className="mt-3 space-y-2 text-sm text-text-secondary">
-                    <li>
-                      <strong className="text-text-primary">
-                        SAP &amp; Microsoft TechSaksham Internship
-                      </strong>{' '}
-                      (Feb–Mar 2025)
-                    </li>
-                    <li>
-                      <strong className="text-text-primary">Smart India Hackathon 2026</strong> —
-                      Team Blue Shark (RetinaGuard AI)
-                    </li>
-                    <li>
-                      <strong className="text-text-primary">TechFusion 2.0 Hackathon</strong> — Team
-                      Vajra Coders
-                    </li>
-                  </ul>
-                </div>
-              </div>
-
-              <div className="min-w-0 space-y-6 break-words">
-                <div>
-                  <h4 className="font-mono text-xs uppercase tracking-wider text-accent-cyan">
-                    Selected Projects
-                  </h4>
-                  <ul className="mt-3 space-y-2.5 text-sm text-text-secondary">
-                    <li>
-                      <strong className="text-text-primary">AnesthAI SafeDose:</strong> Academic
-                      clinical decision-support platform with FastAPI, React, XGBoost &amp; XAI.
-                    </li>
-                    <li>
-                      <strong className="text-text-primary">OpsSentinel AI:</strong> AIOps, SRE
-                      &amp; DevSecOps observability platform with human-approved remediation.
-                    </li>
-                    <li>
-                      <strong className="text-text-primary">CrisisVerse AI:</strong> 3D
-                      disaster-response digital twin with Java Spring Boot, React &amp; Three.js.
-                    </li>
-                    <li>
-                      <strong className="text-text-primary">FinTech Payment Analytics:</strong>{' '}
-                      Full-stack analytics &amp; rule-based anomaly detection with MySQL + FastAPI.
-                    </li>
-                  </ul>
-                </div>
-
-                <div className="rounded-xl border border-midnight-border bg-midnight-secondary/70 p-4">
-                  <p className="font-mono text-[11px] text-text-secondary">
-                    My latest resume is available on request. Use the button above to request a PDF copy.
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap gap-3 pt-1 text-xs">
-                  <a
-                    href={`mailto:${PROFILE.email}`}
-                    className="inline-flex items-center gap-1.5 text-text-secondary hover:text-accent-cyan"
-                  >
-                    <Mail className="h-3.5 w-3.5" />
-                    {PROFILE.email}
-                  </a>
-                  <a
-                    href={PROFILE.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-text-secondary hover:text-accent-cyan"
-                  >
-                    <Github className="h-3.5 w-3.5" />
-                    GitHub
-                  </a>
-                  <a
-                    href={PROFILE.linkedinUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-text-secondary hover:text-accent-cyan"
-                  >
-                    <Linkedin className="h-3.5 w-3.5" />
-                    LinkedIn
-                  </a>
-                </div>
-              </div>
+            <div className="resume-summary-grid">
+              <div><h4>Core skills</h4><p>Java, Python, C, TypeScript, React, FastAPI, SQL, Machine Learning, Git, DSA</p></div>
+              <div><h4>Selected projects</h4><p>AnesthAI SafeDose, TradeSphere, FinTech Payment Analytics</p></div>
+              <div><h4>Education</h4><p>B.E. CSE · K. S. Institute of Technology · 9.27 CGPA</p></div>
+              <div><h4>Research &amp; achievements</h4><p>NCDTE’26 research paper presentation, TechFusion 2.0 team leadership and professional development.</p></div>
+            </div>
+            <div className="resume-socials">
+              <a href={`mailto:${PROFILE.email}`} aria-label="Email Mohammed Shazan"><Mail size={16} /> Email</a>
+              <a href={PROFILE.githubUrl} target="_blank" rel="noreferrer"><Github size={16} /> GitHub</a>
+              <a href={PROFILE.linkedinUrl} target="_blank" rel="noreferrer"><Linkedin size={16} /> LinkedIn</a>
             </div>
           </div>
-        </Reveal>
+          <figure className="resume-document">
+            <a href={PROFILE.resumePdfPath} target="_blank" rel="noreferrer" aria-label="Open original Mohammed Shazan resume PDF">
+              <img src={PROFILE.resumePreviewPath} alt="Preview of Mohammed Shazan’s original one-page résumé. Open the PDF for selectable text." width={884} height={1250} loading="lazy" decoding="async" />
+            </a>
+            <figcaption>Original résumé · PDF · 1 page</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
   );
