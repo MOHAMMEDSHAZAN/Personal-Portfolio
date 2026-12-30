@@ -30,3 +30,33 @@ describe('ProjectDetailPage', () => {
     expect(screen.queryByText(/View Public Repository/i)).not.toBeInTheDocument();
   });
 });
+
+describe('Interactive project experiences', () => {
+  it('switches genuine public screenshots and exposes a workflow', async () => {
+    const { default: userEvent } = await import('@testing-library/user-event');
+    const { within } = await import('@testing-library/react');
+    const user = userEvent.setup();
+    render(<MemoryRouter initialEntries={['/projects/opssentinel-ai']}><Routes><Route path="/projects/:slug" element={<ProjectDetailPage />} /></Routes></MemoryRouter>);
+    const preview = within(screen.getByRole('region', { name: 'OpsSentinel AI interactive project preview' }));
+    expect(preview.getByRole('img', { name: /Actual OpsSentinel AI Executive overview/i })).toHaveAttribute('src', '/projects/ops-overview.webp');
+    await user.click(preview.getByRole('button', { name: 'Incident management' }));
+    expect(preview.getByRole('img', { name: /Actual OpsSentinel AI Incident management/i })).toHaveAttribute('src', '/projects/ops-incidents.webp');
+    await user.click(preview.getByRole('button', { name: 'Workflow' }));
+    await user.click(preview.getByRole('button', { name: /^Step 2:/ }));
+    expect(preview.getByText('Step 2 of 5')).toBeInTheDocument();
+    expect(preview.getByText(/Not a running application/)).toBeInTheDocument();
+  });
+
+  it('navigates private project capabilities without exposing screenshots', async () => {
+    const { default: userEvent } = await import('@testing-library/user-event');
+    const { within } = await import('@testing-library/react');
+    const user = userEvent.setup();
+    render(<MemoryRouter initialEntries={['/projects/codeimpact-ai']}><Routes><Route path="/projects/:slug" element={<ProjectDetailPage />} /></Routes></MemoryRouter>);
+    const preview = within(screen.getByRole('region', { name: 'CodeImpact AI interactive project preview' }));
+    expect(preview.queryByRole('button', { name: 'Screens' })).not.toBeInTheDocument();
+    expect(preview.getByText('Capability 1 of 5')).toBeInTheDocument();
+    await user.click(preview.getByRole('button', { name: 'Next CodeImpact AI capability' }));
+    expect(preview.getByText('Capability 2 of 5')).toBeInTheDocument();
+    expect(preview.getByText(/Not an application screenshot/)).toBeInTheDocument();
+  });
+});

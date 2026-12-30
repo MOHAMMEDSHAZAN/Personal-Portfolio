@@ -28,7 +28,7 @@ export function ProjectsSection() {
     return (
       <div className="project-gallery-group">
         <div className="project-gallery-group-heading"><h3>{title}</h3><span>{projects.length} {projects.length === 1 ? 'project' : 'projects'}</span></div>
-        <div className={`project-gallery-grid ${layout === 'list' ? 'project-gallery-list' : ''}`}>
+        <div className={`project-gallery-grid ${title === 'Selected engineering work' ? 'project-gallery-featured' : ''} ${layout === 'list' ? 'project-gallery-list' : ''}`}>
           {projects.map(project => <ProjectCard key={project.slug} project={project} />)}
         </div>
       </div>

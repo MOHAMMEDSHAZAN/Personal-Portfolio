@@ -1,34 +1,8 @@
 import { Link } from 'react-router-dom';
-import {
-  Activity, AlertTriangle, ArrowUpRight, AudioLines, BookOpen, Braces, Camera, ChartNoAxesCombined,
-  CircleCheck, CodeXml, Database, ExternalLink, Eye, Gamepad2, Github, HeartPulse, Kanban,
-  Lock, MonitorCheck, Network, ShieldCheck, Users, Wallet, Workflow, type LucideIcon,
-} from 'lucide-react';
-import type { CSSProperties } from 'react';
+import { AlertTriangle, ArrowUpRight, CircleCheck, ExternalLink, Github, Lock } from 'lucide-react';
 import type { ProjectItem } from '../../data/projects';
 import { AnesthAIScreenshots } from './AnesthAIScreenshots';
-
-const ICONS: Record<string, LucideIcon> = {
-  'anesthai-safedose': HeartPulse, 'opssentinel-ai': Activity, 'codeimpact-ai': Network,
-  'testpilot-ai': MonitorCheck, 'crisisverse-ai': AlertTriangle, 'fintech-payment-analytics': Wallet,
-  tradesphere: ChartNoAxesCombined, assumptionzero: ShieldCheck, 'techverse-ai': Gamepad2,
-  corpverse: Users, 'hireverse-ai': CircleCheck, tasknova: Kanban, 'retinaguard-ai': Eye,
-  'photowise-ai': Camera, 'heartcheck-dl': HeartPulse, 'als-voice-screening': AudioLines,
-  smartgig: Workflow, 'quran-website': BookOpen, 'advanced-java-eventapp': Database,
-};
-
-function ProjectArtwork({ project }: { project: ProjectItem }) {
-  const Icon = ICONS[project.slug] ?? Braces;
-  return (
-    <div className="project-emblem" aria-hidden="true" style={{ '--project-tint': project.accentSecondary } as CSSProperties}>
-      <div className="project-emblem-orbit" />
-      <div className="project-emblem-platform" />
-      <div className="project-emblem-back" />
-      <div className="project-emblem-face"><Icon strokeWidth={1.55} /></div>
-      <div className="project-emblem-satellite"><CodeXml size={13} /></div>
-    </div>
-  );
-}
+import { ProjectExperience } from './ProjectExperience';
 
 function ProjectLinks({ project }: { project: ProjectItem }) {
   return (
@@ -46,6 +20,7 @@ export function ProjectCard({ project, spotlight = false }: { project: ProjectIt
   const privateProject = project.visibility === 'Private (Sanitized Case Study)';
   return (
     <article className={`project-gallery-card ${spotlight ? 'project-gallery-major' : ''}`}>
+      {!spotlight && <ProjectExperience project={project} />}
       <div className="project-card-information">
         <div className="project-card-labels">
           {spotlight && <span className="project-major-label">Major academic project</span>}
@@ -64,7 +39,7 @@ export function ProjectCard({ project, spotlight = false }: { project: ProjectIt
         {project.disclaimer && <p className="project-card-disclaimer"><AlertTriangle size={13}/><span>{project.disclaimer}</span></p>}
         <ProjectLinks project={project} />
       </div>
-      {spotlight ? <AnesthAIScreenshots /> : <ProjectArtwork project={project} />}
+      {spotlight && <AnesthAIScreenshots />}
     </article>
   );
 }

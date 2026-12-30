@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { ALL_PROJECTS } from '../data/projects';
 import { Badge } from '../components/ui/Badge';
-import { ProjectVisual } from '../components/portfolio/ProjectVisual';
+import { ProjectExperience } from '../components/portfolio/ProjectExperience';
 import { AnesthAIScreenshots } from '../components/portfolio/AnesthAIScreenshots';
 import { ArchitectureDiagram } from '../components/portfolio/ArchitectureDiagram';
 
@@ -118,7 +118,7 @@ export function ProjectDetailPage() {
         </header>
 
         {/* Visual */}
-        {project.slug === 'anesthai-safedose' ? <AnesthAIScreenshots detail /> : <ProjectVisual project={project} className="mb-12 min-h-[260px]" />}
+        {project.slug === 'anesthai-safedose' ? <AnesthAIScreenshots detail /> : <ProjectExperience key={project.slug} project={project} detail />}
 
         {/* Overview & Problem */}
         <div className="grid gap-6 md:grid-cols-2">

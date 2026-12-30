@@ -25,7 +25,7 @@ export function SectionHeader({
     >
       <div
         className={cn(
-          'mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-accent-cyan',
+          'section-handwritten-kicker mb-3 inline-flex items-center gap-2 text-accent-cyan',
           align === 'center' && 'justify-center',
         )}
       >
