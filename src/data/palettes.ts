@@ -39,7 +39,7 @@ export const PALETTES = [
 ] as const;
 
 export type PaletteId = (typeof PALETTES)[number]['id'] | 'custom';
-export const DEFAULT_PALETTE: PaletteId = 'violet';
+export const DEFAULT_PALETTE: PaletteId = 'sapphire';
 export const DEFAULT_CUSTOM_COLOR = '#A78BFA';
 
 export const PALETTE_FAMILIES = {
