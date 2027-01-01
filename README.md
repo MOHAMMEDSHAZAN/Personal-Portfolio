@@ -1,210 +1,128 @@
-<<<<<<< HEAD
-# Personal Portfolio Website
+# Mohammed Shazan — Midnight Intelligence Portfolio
 
-A modern, fully responsive personal portfolio website built with HTML5, CSS3, and JavaScript.
+A redesigned, original personal software engineering and AI/ML portfolio for **Mohammed Shazan** (B.E. Computer Science & Engineering, K. S. Institute of Technology, Bengaluru — Class of 2027, **9.27 CGPA** through Semester 6).
 
-## 🎯 Features
+Built to replace the previous static Bootstrap template and resolve all legacy README merge conflicts while preserving existing Git history.
 
-✅ **Responsive Design** - Works seamlessly on mobile, tablet, and desktop devices
-✅ **Dark/Light Mode** - Theme toggle with local storage persistence
-✅ **Smooth Animations** - Elegant transitions and scroll animations
-✅ **Mobile Navigation** - Hamburger menu for mobile devices
-✅ **Hero Section** - Eye-catching introduction with call-to-action buttons
-✅ **About Section** - Personal introduction with statistics
-✅ **Projects Showcase** - Grid layout for displaying portfolio projects
-✅ **Skills Section** - Categorized skills and technologies
-✅ **Contact Form** - Functional contact form with validation
-✅ **Social Links** - Links to social media profiles
-✅ **Modern UI** - Clean and professional design with gradients
+## Signature Edition Visual Refresh
 
-## 📁 Project Structure
+A cinematic editorial redesign with the original portrait, an independently composed cobalt/navy hero, a handwritten Caveat greeting, Barlow Condensed display type, layered portrait introduction, 3D multi-card skill carousel, and a wide flagship case study. Technology icons are from Devicon (MIT; see `public/technology/LICENSE.txt`); typefaces are distributed under SIL OFL. The production build creates static case-study entry pages for supported static hosts. Existing verified data, routing, privacy labels, contact handling, and tests are preserved.
 
-```
-Personal Portfolio/
-├── index.html          # Main HTML file
-├── styles.css          # CSS styling with responsive design
-├── script.js           # JavaScript for interactivity
-└── README.md           # This file
-```
+## Highlights
 
-## 🚀 Getting Started
+- **Midnight Intelligence Design System**: Dark navy & cobalt foundation (`#050914`, `#0B1426`, `#101C30`, `#142238`) with restrained cyan (`#22D3EE`) and indigo (`#6366F1`) highlights, glassmorphism, and light/dark theme toggle.
+- **Typography**: `Space Grotesk` (display headings), `Inter` (body/navigation), `JetBrains Mono` (code & technical labels).
+- **Cinematic Intro**: Session-persisted fullscreen intro featuring the original `MS` monogram, real portrait reveal, floating technical badges, visible **Skip Intro** button, **Replay Intro** control, and `prefers-reduced-motion` support.
+- **Interactive 3D Skills Showcase**: Category filtering, perspective spotlight card, keyboard arrow navigation, optional autoplay with pause control, and honest tiers (`Core`, `Project-Used`, `Currently Learning`) with zero fabricated proficiency percentages.
+- **Featured Projects & Dedicated Case Studies**: Routes like `/projects/anesthai-safedose` featuring architecture diagrams, workflows, datasets, challenges, limitations, and strict privacy labeling (private repositories never expose private source code or links).
+- **Dynamic Public GitHub Activity**: Fetches live public repository metadata from the GitHub REST API with 15-minute `sessionStorage` caching, loading skeletons, and rate-limit error handling.
+- **Ask Shazan Assistant**: Curated, verified knowledge-base FAQ widget that never invents unsupported answers.
+- **Validated Contact Form**: Powered by React Hook Form + Zod with honeypot spam protection, rate limiting, and honest fallback `mailto:` link when no backend endpoint is configured.
 
-### Option 1: Open Directly in Browser
-1. Right-click on `index.html`
-2. Select "Open with" → Choose your browser (Chrome, Firefox, Edge, etc.)
+## Tech Stack
 
-### Option 2: Use a Local Server (Recommended)
-Windows PowerShell:
-```powershell
-# Using Python 3
-python -m http.server 8000
+- React 18, TypeScript, Vite
+- Tailwind CSS, Framer Motion, Lucide React
+- React Router v6, React Hook Form, Zod
+- Vitest, React Testing Library, Playwright (dev dependency)
+- ESLint, Prettier, GitHub Actions CI
 
-# Or using Python 2
-python -m SimpleHTTPServer 8000
-```
+## Architecture
 
-Then open your browser and navigate to: `http://localhost:8000`
-
-### Option 3: VS Code Live Server
-1. Install the "Live Server" extension in VS Code
-2. Right-click on `index.html`
-3. Select "Open with Live Server"
-
-## 🎨 Customization Guide
-
-### Update Personal Information
-
-#### In `index.html`:
-- **Line 26**: Change "Mohamed" to your name in the hero title
-- **Line 27**: Update your profession/subtitle
-- **Line 32-35**: Update social media links (GitHub, LinkedIn, Twitter)
-- **Line 85-91**: Modify the about section text
-- **Line 164-210**: Add your actual project information
-- **Line 256-268**: Update contact information (email, phone, location)
-
-### Colors and Branding
-
-Edit the CSS variables in `styles.css` (lines 6-15):
-
-```css
-:root {
-    --primary-color: #6366f1;      /* Change to your brand color */
-    --secondary-color: #ec4899;    /* Change to your secondary color */
-    --dark-bg: #0f172a;
-    --light-bg: #f8fafc;
-    /* ... other variables ... */
-}
+```text
+Personal-Portfolio/
+├── public/
+│   ├── images/          # Real portrait (shazan-portrait.jpg)
+│   ├── projects/        # Future real application screenshots
+│   ├── certificates/    # Slot for official certificate images/PDFs
+│   └── resume/          # Slot for approved ATS resume PDF
+├── src/
+│   ├── components/
+│   │   ├── animations/  # CinematicIntro, Reveal
+│   │   ├── layout/      # Footer, ScrollProgress, BackToTop
+│   │   ├── navigation/  # Responsive Navbar + Mobile Drawer
+│   │   ├── portfolio/   # ProjectCard, ProjectVisual, ArchitectureDiagram, SkillCarousel, AskShazan, CertModal
+│   │   └── ui/          # BrandMonogram, Badge, SectionHeader, ErrorBoundary
+│   ├── sections/        # Hero, About, Skills, Projects, Timeline, Certifications, GitHub, Resume, Contact
+│   ├── pages/           # HomePage, ProjectDetailPage, NotFoundPage
+│   ├── data/            # Centralized typed files (profile, skills, projects, experience, certificates, assistantKnowledge)
+│   ├── hooks/           # useTheme, useActiveSection, useGitHub
+│   ├── services/        # githubApi, contactService
+│   ├── styles/          # index.css
+│   └── utils/           # cn
+├── tests/               # Vitest + React Testing Library suites
+└── .github/workflows/   # CI pipeline (typecheck, lint, test, build)
 ```
 
-### Add Project Images
+## Getting Started
 
-Replace placeholder icons with actual project images:
-
-1. Add images to your portfolio folder
-2. In `index.html`, find the `.project-image` divs
-3. Replace the icon divs with `<img>` tags:
-
-```html
-<div class="project-image">
-    <img src="path-to-your-image.jpg" alt="Project name">
-</div>
+```bash
+npm install
+npm run dev
 ```
 
-### Update Skills
+### Environment Variables (Optional)
 
-Edit the skills categories in `index.html` (lines 249-268) to match your actual skills.
+Copy `.env.example` to `.env`:
 
-### Change Logo Text
+```bash
+# Optional Formspree / Web3Forms / serverless endpoint for live email delivery
+VITE_CONTACT_ENDPOINT=
 
-In `index.html` line 20: Replace "Mohamed" with your name or initials.
-
-## 📱 Responsive Breakpoints
-
-- **Desktop**: 1024px and above
-- **Tablet**: 768px to 1023px
-- **Mobile**: Below 768px
-- **Small Mobile**: Below 480px
-
-## 🌙 Dark Mode
-
-The website includes a dark mode toggle:
-- Click the moon/sun icon in the navigation bar
-- Theme preference is saved in browser local storage
-- Persists across page refreshes
-
-## 📧 Contact Form
-
-The contact form includes:
-- Basic validation
-- Success message feedback
-- Form reset after submission
-
-To make it fully functional, you'll need to:
-1. Set up a backend service (Node.js, Python Flask, etc.)
-2. Use a service like Formspree, Netlify Forms, or EmailJS
-
-Example with EmailJS:
-```javascript
-// Add EmailJS library to index.html
-// Update the form submission handler in script.js
+# Optional public GitHub username override (defaults to MOHAMMEDSHAZAN)
+VITE_GITHUB_USERNAME=MOHAMMEDSHAZAN
 ```
 
-## 🔧 Browser Support
+> Never put private GitHub tokens or secret API keys inside `VITE_*` variables.
 
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
-- Mobile browsers (iOS Safari, Chrome Mobile)
+## Scripts & Verification
 
-## 📦 Dependencies
-
-- **Font Awesome 6.4.0** - Icon library (CDN)
-- No build tools required!
-- Pure HTML, CSS, and JavaScript
-
-## 🚀 Deployment Options
-
-### GitHub Pages
-1. Create a GitHub repository
-2. Push this folder to the repository
-3. Enable GitHub Pages in repository settings
-4. Your site will be live at `https://your-username.github.io`
-
-### Netlify
-1. Connect your GitHub repository to Netlify
-2. Set build settings (no build required)
-3. Deploy with one click
-
-### Vercel
-1. Import project from GitHub
-2. Configure and deploy
-3. Get a live URL instantly
-
-### Traditional Hosting
-1. Upload files to your web hosting via FTP/SFTP
-2. Access via your domain
-
-## 📝 Performance Tips
-
-1. Optimize images to reduce file size
-2. Use lazy loading for images
-3. Minify CSS and JavaScript for production
-4. Enable gzip compression on server
-5. Use a CDN for faster delivery
-
-## 🔒 SEO Optimization
-
-Already included:
-- Semantic HTML5 elements
-- Meta tags for mobile
-- Proper heading hierarchy
-- Alt text support
-
-Add for better SEO:
-```html
-<!-- In <head> section -->
-<meta name="description" content="Your portfolio description">
-<meta name="keywords" content="developer, web design, portfolio">
-<meta name="author" content="Your Name">
+```bash
+npm run typecheck   # TypeScript strict check
+npm run lint        # ESLint
+npm test            # Vitest + React Testing Library
+npm run build       # Production Vite build
+npm run preview     # Preview production bundle locally
 ```
 
-## 📄 License
+## Updating Content & Assets
 
-This portfolio template is free to use and modify for personal use.
+- **Profile & Bio**: `src/data/profile.ts`
+- **Skills**: `src/data/skills.ts`
+- **Projects & Case Studies**: `src/data/projects.ts`
+- **Education / Internship / Hackathons**: `src/data/experience.ts`
+- **Certificates & Research**: `src/data/certificates.ts` (add images/PDFs into `public/certificates/`)
+- **Resume PDF**: The supplied original resume is available at `public/resume/Mohammed_Shazan_Resume.pdf` with a one-page preview in the website.
 
-## 🤝 Getting Help
+## Deployment
 
-- Check the code comments for detailed explanations
-- Review CSS variables for easy customization
-- Test on multiple devices using browser DevTools
+Compatible with both **Vercel** (includes `vercel.json` SPA rewrites and security headers) and **GitHub Pages**.
 
----
+## License & Integrity Note
 
-**Happy building! 🎉**
+Personal portfolio content belongs to Mohammed Shazan. Conceptual architecture visuals are explicitly labeled and are never misrepresented as live screenshots. Academic healthcare prototypes (including AnesthAI SafeDose) are strictly educational and not approved medical devices.
 
-For questions or improvements, feel free to modify the code and make it your own!
-=======
-# Personal-Portfolio
-A modern and responsive personal portfolio showcasing my skills, projects, certifications, and achievements as a developer. Built to highlight my technical expertise, academic journey, and passion for creating innovative solutions.
->>>>>>> fd9536f85d0beea66710d9c171b671a24d453123
+### Violet Signature edition
+The original premium violet visual system includes a background-removed portrait derived from the existing campus photo, a kinetic title and portrait entrance, locally hosted fonts, and original compact interface sound cues. The portrait is preserved as an edited WebP asset; the original photo remains available for the biography. UI sound defaults on after a visitor's first interaction, can be muted from the navigation, and never forces browser autoplay. Select **Play sound** during the intro to hear its cue. Reduced-motion preferences bypass the intro. Sound effects are original generated assets, not recordings from any reference site.
+
+### Signature color studio
+Choose **Themes** in the navigation to select 36 curated palettes or any custom accent from the native color picker. Appearance mode and the selected palette persist locally. Surfaces, navigation, portrait lighting, typography, skills, project controls, buttons and intro share the palette; technology logos and semantic success/warning/error colors retain their identity. The intro opens with animated PORTFOLIO lettering, then brings the cutout portrait up in the center against the SOFTWARE ENGINEER title. Use Replay Intro to see the selected color immediately.
+
+### Project exhibition
+
+The portfolio highlights AnesthAI SafeDose with actual landing-page and application-dashboard screenshots from its public repository QA/report (synthetic demonstration data). All other projects use original domain-specific graphic emblems rather than pretending to display actual screenshots. Search, category filters, gallery/list views, direct case study routes and public repository/demo links are retained. The theme selector offers searchable palettes grouped by color family and a custom color picker.
+
+### Signature typography and résumé
+
+The original portfolio type system is restored: Caveat for handwritten greetings, Barlow Condensed for expressive display headings, Space Grotesk for supporting headings, Inter for readable interface text, and JetBrains Mono for technical labels. The original PDF and application screenshots retain their own typography. The résumé PDF is the supplied original file, downloadable directly with an accessible image preview. The project gallery uses a theme-tinted pale exhibition canvas, dark illustrated cards, and an interactive AnesthAI home/dashboard selector.
+
+### Interactive project gallery
+- All 13 repository-backed projects use a responsive visual-first gallery and compact list mode. AnesthAI's actual home/dashboard capture is preserved; OpsSentinel AI and CrisisVerse AI show selectable real public-repository screenshots, also present in their case studies.
+- Other projects use interactive, data-driven capability explorers and (where documented) workflow steps derived from `src/data/projects.ts`. These are illustrations, not running apps or screenshots. Private case studies never expose source links, code, or real user data; selected sanitized demonstration screenshots are provided only where available.
+- Public screenshot provenance: OpsSentinel AI `5f6b2489dc4c7a7f313e5c3248791d4065d8706b` (`docs/screenshots/final/01-dashboard.png`, `05-incidents.png`); CrisisVerse AI `4d2380164c2279c17f8875c5d3d67bc732c94272` (`docs/screenshots/main-menu.png`, `algorithm-lab.png`). Converted to WebP for the portfolio; demo data is identified in captions.
+- Caveat handwritten eyebrow labels and animated hero underline retain the original font family; reduced-motion users receive static lettering.
+
+### Credential and project evidence update
+The gallery publishes 13 relevant original learning and achievement certificates from the supplied certificate archive, with a modal viewer, zoom, and full-size rendering. Unsubstantiated internship and credential claims are omitted. Actual sanitized screenshots are shown for available projects; other home-page presentations are explicitly portfolio illustrations. Profile and education follow the supplied résumé.
+
+The catalog includes Veloura (a private-source fashion prototype with a public demo), availability filtering, a three-column desktop layout, two-column tablet layout and one-column mobile layout. The résumé preview has a reversible 3D flip to a labeled recruiter summary, with the original PDF unchanged.
