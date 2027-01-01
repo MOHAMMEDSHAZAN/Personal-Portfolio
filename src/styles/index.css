@@ -1115,3 +1115,41 @@ html.light .project-gallery-section{
   .journey-detail { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .journey-evidence img { max-height: 270px; }
 }
+
+
+/* Signature cinematic identity: original theme-aware typographic reveal. */
+.violet-opening-title span {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--theme-ink);
+  animation: ms-title-fill .55s ease-out forwards;
+  animation-delay: calc(.35s + var(--letter-order, 0) * .075s);
+}
+.violet-opening-title span:nth-child(1){--letter-order:0;}
+.violet-opening-title span:nth-child(2){--letter-order:1;}
+.violet-opening-title span:nth-child(3){--letter-order:2;}
+.violet-opening-title span:nth-child(4){--letter-order:3;}
+.violet-opening-title span:nth-child(5){--letter-order:4;}
+.violet-opening-title span:nth-child(6){--letter-order:5;}
+.violet-opening-title span:nth-child(7){--letter-order:6;}
+.violet-opening-title span:nth-child(8){--letter-order:7;}
+.violet-opening-title span:nth-child(9){--letter-order:8;}
+@keyframes ms-title-fill {
+  0% {color:transparent; -webkit-text-stroke:1px var(--theme-ink);}
+  100% {color:var(--theme-ink); -webkit-text-stroke:0 transparent;}
+}
+.cinematic-scene-title { top: 0; color: transparent; -webkit-text-stroke:1px hsl(var(--theme-hue) 85% 78% / .38); letter-spacing:.045em; }
+@media (min-width:1100px) and (min-height:650px) {
+  .cinematic-portrait-scene {width:min(1220px,94vw);height:min(80vh,780px);}
+  .cinematic-portrait-scene .violet-intro-portrait {
+    height:min(70vh,680px);width:min(470px,43vw);
+    animation: ms-portrait-travel 1.05s cubic-bezier(.2,.72,.2,1) .65s both;
+  }
+  .cinematic-nameplate {left:3%;bottom:20%;translate:0 0;width:48%;text-align:left;}
+  .cinematic-nameplate .signature-handwriting {margin-inline:0;transform-origin:left;}
+  .cinematic-nameplate h1 {font-size:clamp(54px,6.2vw,100px);white-space:normal;line-height:.92;}
+  .cinematic-nameplate h1 span {display:block;}
+}
+@keyframes ms-portrait-travel {from{transform:translateX(0)}to{transform:translateX(clamp(155px,16vw,255px))}}
+@media(prefers-reduced-motion:reduce) {
+  .violet-opening-title span,.cinematic-portrait-scene .violet-intro-portrait {animation:none!important;}
+}
